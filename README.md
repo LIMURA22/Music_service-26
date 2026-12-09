@@ -7,7 +7,7 @@ Rails 8.1, SQLite, Devise, CanCanCan, CarrierWave.
 ```bash
 bundle install
 bin/rails db:migrate
-bin/rails db:seed   # ВНИМАНИЕ: пересоздаёт базу с тестовыми данными
+bin/rails db:seed   
 bin/rails server
 ```
 
@@ -22,7 +22,7 @@ CORS открыт для доменов `*.vk-apps.com`, `vk.com`, `m.vk.com` и
 |---|---|---|
 | GET | `/api/v1` | список эндпоинтов |
 | GET | `/api/v1/posts` | лента одобренных постов |
-| GET | `/api/v1/posts/:id` | пост: текст, медиа, «хлебные крошки», дерево комментариев |
+| GET | `/api/v1/posts/:id` | пост: текст, медиа, хлебные крошки, дерево комментариев |
 | GET | `/api/v1/posts/:post_id/comments` | комментарии с ответами |
 | GET | `/api/v1/categories` | дерево разделов с количеством постов |
 | GET | `/api/v1/categories/:slug` | раздел (например, `instrumenty`) |
