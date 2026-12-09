@@ -1,39 +1,17 @@
-<h2>Sign up</h2>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :name, "Имя или ник" %></p>
-    <p><%= f.text_field :name, placeholder: "Например: Anna_Guitar" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :avatar, "Аватарка" %></p>
-    <p><%= f.file_field :avatar %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
+<% content_for :title, "Регистрация" %>
+<% content_for :hide_cta, true %>
+<%= organism :auth_shell, title: "Присоединяйся", accent: :pink, lead: "Пара полей — и ты в сообществе музыкантов." do %>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "stack stack--lg" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+    <%= f.field :name, label_text: "Имя или псевдоним", placeholder: "Например: Anna_Guitar" %>
+    <%= f.field :email, as: :email_field, label_text: "Email", autocomplete: "email", placeholder: "you@example.com", hint: "Никому не показываем" %>
+    <div class="form-row">
+      <%= f.field :password, as: :password_field, label_text: "Пароль", autocomplete: "new-password",
+                  hint: (@minimum_password_length ? "Минимум #{ru_plural(@minimum_password_length, 'символ', 'символа', 'символов')}" : nil) %>
+      <%= f.field :password_confirmation, as: :password_field, label_text: "Ещё раз", autocomplete: "new-password" %>
+    </div>
+    <%= f.field :avatar, as: :file_field, label_text: "Аватар", accept: "image/*", hint: "Необязательно — можно добавить позже" %>
+    <%= f.primary "Создать аккаунт", class: "btn--block" %>
+  <% end %>
+  <%= render "devise/shared/links" %>
 <% end %>
-
-<%= render "devise/shared/links" %>

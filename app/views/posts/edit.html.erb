@@ -1,8 +1,5 @@
-
-<div class="form-container">
-  <h1>Редактировать пост</h1>
-  <%= render "form", post: @post %>
-  <div style="margin-top: 20px;">
-    <%= link_to "← Назад к постам", posts_path %>
-  </div>
-</div>
+<% content_for :title, "Редактирование поста" %>
+<%= organism :page_hero, compact: true, eyebrow: "Редактирование", title: @post.title.truncate(60), accent: :purple do %>
+  <%= atom :button, label: "К посту", url: post_path(@post), variant: :ghost, icon: :arrow_left %>
+<% end %>
+<div class="container page"><%= render "form", post: @post %></div>

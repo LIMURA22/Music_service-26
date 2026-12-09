@@ -1,0 +1,17 @@
+<%# locals: (board:) -%>
+<% closed = board.status == "closed" %>
+<article class="collab-card <%= 'is-closed' if closed %>">
+  <div class="row row--between">
+    <%= atom :badge, label: UiHelper::COLLAB_STATUS_LABELS.fetch(board.status.to_s, board.status), status: board.status %>
+    <% if board.deadline %><span class="fact"><%= icon(:clock) %>до <%= l(board.deadline, format: "%-d %B") %></span><% end %>
+  </div>
+  <h3 class="collab-card__title"><%= link_to board.title, collab_board_path(board) %></h3>
+  <% if board.looking_for.present? %>
+    <p class="collab-card__looking">Ищем: <strong><%= board.looking_for %></strong></p>
+  <% end %>
+  <div class="facts">
+    <% if board.city.present? %><span class="fact"><%= icon(:pin) %><%= board.city %></span><% end %>
+    <% if board.genre.present? %><span class="fact"><%= icon(:music) %><%= board.genre %></span><% end %>
+  </div>
+  <%= molecule :author, user: board.user, time: board.created_at, size: :sm %>
+</article>

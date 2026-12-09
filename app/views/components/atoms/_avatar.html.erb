@@ -1,0 +1,10 @@
+<%# locals: (user:, size: :md) -%>
+<% name = user&.display_name.presence || "?" %>
+<span class="avatar avatar--<%= size %> accent-<%= user ? accent_for(user) : :purple %>">
+  <% if user&.avatar.present? %>
+    <%= image_tag user.avatar.url, alt: name %>
+  <% else %>
+    <span aria-hidden="true"><%= name.first.upcase %></span>
+    <span class="visually-hidden"><%= name %></span>
+  <% end %>
+</span>

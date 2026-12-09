@@ -1,0 +1,10 @@
+<%# locals: (button_variant: :primary, label: nil) -%>
+<% label ||= "Подписаться" %>
+<div data-controller="subscribe">
+  <form class="subscribe-form" data-subscribe-target="form" data-action="submit->subscribe#submit">
+    <label class="visually-hidden" for="subscribe-email-<%= button_variant %>">Email</label>
+    <input class="input" type="email" id="subscribe-email-<%= button_variant %>" required placeholder="Твой email">
+    <%= atom :button, label: label, variant: button_variant, type: "submit" %>
+  </form>
+  <p class="subscribe-form__done" data-subscribe-target="done" hidden>Готово! Напишем, как только запустимся 💜</p>
+</div>

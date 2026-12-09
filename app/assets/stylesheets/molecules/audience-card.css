@@ -1,0 +1,20 @@
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.audience-card .photo-card { aspect-ratio: 400 / 440; }
+.audience-card .photo-card img { filter: grayscale(1); }
+
+.audience-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.audience-card__text {
+  font-size: var(--fs-regular);
+  color: var(--c-text-85);
+}

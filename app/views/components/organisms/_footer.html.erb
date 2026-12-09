@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <%= atom :logo %>
+        <p class="site-footer__tagline">Медиасервис для музыкантов: учись, делись, находи своих</p>
+      </div>
+      <div class="site-footer__cols">
+        <nav class="footer-col" aria-label="Сервис">
+          <p class="footer-col__title">Сервис</p>
+          <%= link_to "Промо", root_path %>
+          <%= link_to "О проекте", about_path %>
+          <%= link_to "API для VK", developers_path %>
+          <% if user_signed_in? %>
+            <%= link_to "Мой профиль", user_path(current_user) %>
+          <% else %>
+            <%= link_to "Войти", new_user_session_path %>
+          <% end %>
+        </nav>
+        <nav class="footer-col" aria-label="Разделы">
+          <p class="footer-col__title">Разделы</p>
+          <% Category.roots.ordered.limit(4).each do |category| %>
+            <%= link_to category.name, posts_path(category: category.slug) %>
+          <% end %>
+        </nav>
+        <nav class="footer-col" aria-label="Мы в сети">
+          <p class="footer-col__title">Мы в сети</p>
+          <%= link_to "Telegram", "https://t.me/", target: "_blank", rel: "noopener" %>
+          <%= link_to "VK", "https://vk.com/", target: "_blank", rel: "noopener" %>
+          <%= link_to "YouTube", "https://youtube.com/", target: "_blank", rel: "noopener" %>
+        </nav>
+      </div>
+    </div>
+    <div class="site-footer__divider"></div>
+    <div class="site-footer__bottom">
+      <span>© <%= Date.current.year %> Melotoria</span>
+      <%= link_to "Политика конфиденциальности", about_path %>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,47 @@
+.community-card {
+  --accent: var(--c-purple);
+  --accent-tint: var(--c-purple-tint);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: var(--border-card) solid var(--accent);
+  border-radius: var(--radius-post);
+  background: linear-gradient(180deg, var(--accent-tint), transparent 70%), var(--c-black);
+  transition: transform var(--transition);
+}
+
+.community-card:hover { transform: translateY(-3px); }
+
+.community-card__mark {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  font-family: var(--font-display);
+  font-size: 28px;
+}
+
+.community-card__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.community-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.community-card__text {
+  font-size: 17px;
+  color: var(--c-text-70);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

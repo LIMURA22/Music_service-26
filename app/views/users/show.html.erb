@@ -1,0 +1,58 @@
+<% content_for :title, @user.display_name %>
+<% profile = @user.profile %>
+<%= organism :profile_hero, user: @user %>
+
+<div class="container page">
+  <div class="with-aside">
+    <div class="stack stack--xl">
+      <% if profile&.description.present? %>
+        <section class="stack">
+          <h2 class="h3">О себе</h2>
+          <div class="prose"><%= profile.description %></div>
+        </section>
+      <% end %>
+
+      <section>
+        <%= molecule :section_heading, title: "Публикации", size: :sm,
+                     eyebrow: ru_plural(@posts.size, "пост", "поста", "постов"), accent: :pink %>
+        <% if @posts.any? %>
+          <div class="feed"><% @posts.each do |post| %><%= molecule :post_card, post: post %><% end %></div>
+        <% else %>
+          <%= molecule :empty_state, title: "Пока без публикаций", icon: :article,
+                       text: (current_user == @user ? "Поделись первой статьёй или треком." : "Подпишись, чтобы не пропустить первый пост.") %>
+        <% end %>
+      </section>
+
+      <% if @collab_boards.any? %>
+        <section>
+          <%= molecule :section_heading, title: "Ищет для коллабы", size: :sm, accent: :orange, eyebrow: "Открытые объявления" %>
+          <div class="grid-2"><% @collab_boards.each do |board| %><%= molecule :collab_card, board: board %><% end %></div>
+        </section>
+      <% end %>
+    </div>
+
+    <aside class="stack stack--lg sticky">
+      <div class="panel">
+        <p class="panel__title">Информация</p>
+        <ul class="info-list" role="list">
+          <% if profile&.instrument.present? %><li><%= icon(:music) %><%= profile.instrument %></li><% end %>
+          <% if profile&.city.present? %><li><%= icon(:pin) %><%= profile.city %></li><% end %>
+          <li><%= icon(:calendar) %>На Melotoria с <%= l(@user.created_at.to_date, format: "%B %Y").downcase %></li>
+          <% if @user.telegram.present? %><li><%= icon(:link) %><%= link_to "Telegram", "https://t.me/#{@user.telegram.delete_prefix('@')}", target: "_blank", rel: "noopener" %></li><% end %>
+          <% if @user.vk.present? %><li><%= icon(:link) %><%= link_to "ВКонтакте", "https://vk.com/#{@user.vk.delete_prefix('@')}", target: "_blank", rel: "noopener" %></li><% end %>
+          <% profile&.link_list&.each do |link| %>
+            <% if link.match?(%r{\Ahttps?://}) %><li><%= icon(:link) %><%= link_to link.sub(%r{\Ahttps?://(www\.)?}, ""), link, target: "_blank", rel: "noopener" %></li><% end %>
+          <% end %>
+        </ul>
+      </div>
+      <% if @communities.any? %>
+        <div class="panel">
+          <p class="panel__title">Сообщества</p>
+          <div class="tag-list">
+            <% @communities.each do |community| %><%= atom :tag, label: community.name, url: community_path(community), size: :xs, accent: accent_for(community) %><% end %>
+          </div>
+        </div>
+      <% end %>
+    </aside>
+  </div>
+</div>

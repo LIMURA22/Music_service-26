@@ -1,0 +1,4 @@
+.accent-purple { --accent: var(--c-purple); --accent-tint: var(--c-purple-tint); }
+.accent-pink { --accent: var(--c-pink); --accent-tint: var(--c-pink-tint); }
+.accent-orange { --accent: var(--c-orange); --accent-tint: var(--c-orange-tint); }
+.accent-white { --accent: var(--c-white); --accent-tint: rgba(255, 255, 255, 0.08); }

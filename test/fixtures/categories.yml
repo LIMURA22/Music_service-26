@@ -1,9 +1,15 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+instruments:
+  name: Инструменты
+  slug: instrumenty
+  position: 0
 
-one:
-  name: MyString
-  parent: one
+guitar:
+  name: Гитара
+  slug: gitara
+  parent: instruments
+  position: 0
 
-two:
-  name: MyString
-  parent: two
+production:
+  name: Продакшн
+  slug: prodakshn
+  position: 1

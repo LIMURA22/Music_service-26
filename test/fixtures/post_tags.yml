@@ -1,9 +1,7 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+guitar_beginners:
+  post: guitar_basics
+  tag: beginners
 
-one:
-  post: one
-  tag: one
-
-two:
-  post: two
-  tag: two
+track_reaper:
+  post: reaper_track
+  tag: reaper

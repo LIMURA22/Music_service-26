@@ -1,16 +1,62 @@
-<h1 style="margin-bottom: 32px;">Все посты</h1>
+<% content_for :title, "Лента" %>
 
-<div id="posts">
-  <% @posts.each do |post| %>
-    <%= link_to post, class: 'post-card' do %>
-      <% if post.post_image.present? %>
-        <%= image_tag post.post_image.url, class: "post-image" %>
-      <% end %>
-      <h2><%= post.title %></h2>
-      <p><%= truncate(post.description, length: 120) %></p>
-      <div class="post-meta">
-        <%= post.created_at.strftime("%d.%m.%Y") %>
+<%= organism :page_hero, compact: true, eyebrow: "База знаний", title: "Лента",
+             lead: "Статьи, треки на фидбек, видео-уроки и коллаборации от музыкантов." do %>
+  <%= atom :button, label: "Новый пост", url: new_post_path, variant: :primary, icon: :plus %>
+<% end %>
+
+<div class="container page">
+  <%= organism :feed_filters, filters: @filters %>
+
+  <div class="with-sidebar">
+    <aside class="sidebar sticky">
+      <div class="sidebar-block">
+        <p class="sidebar-block__title">Разделы</p>
+        <ul class="category-tree" role="list">
+          <li><%= link_to "Все разделы", posts_path(request.query_parameters.except("category", "page")), class: ("is-active" unless @current_category) %></li>
+        </ul>
+        <%= organism :category_tree, categories: @categories, current: @current_category %>
       </div>
-    <% end %>
-  <% end %>
+      <% if @popular_tags.any? %>
+        <div class="sidebar-block">
+          <p class="sidebar-block__title">Популярные теги</p>
+          <div class="tag-list">
+            <% @popular_tags.each do |t| %>
+              <%= atom :tag, label: "##{t.name}", url: posts_path(request.query_parameters.except("page").merge(tag: t.name)),
+                             size: :xs, accent: :pink, active: @filters[:tag] == t.name %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </aside>
+
+    <div>
+      <div class="feed-summary">
+        <span>Найдено: <strong><%= ru_plural(@total, "пост", "поста", "постов") %></strong></span>
+        <% active = @filters.slice(:q, :category, :tag) %>
+        <% if active.any? %>
+          <div class="active-filters">
+            <% labels = { q: "«%s»", category: (@current_category&.name || "%s"), tag: "#%s" } %>
+            <% active.each do |key, value| %>
+              <%= link_to posts_path(request.query_parameters.except(key.to_s, "page")), title: "Убрать фильтр" do %>
+                <%= format(labels[key], value) %> ×
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+
+      <% if @posts.any? %>
+        <div class="feed">
+          <% @posts.each do |post| %>
+            <%= molecule :post_card, post: post %>
+          <% end %>
+        </div>
+        <%= molecule :pagination, page: @page, total_pages: @total_pages %>
+      <% else %>
+        <%= molecule :empty_state, title: "Ничего не нашлось", text: "Попробуй другой запрос или сбрось фильтры.",
+                     action_label: "Сбросить фильтры", action_url: posts_path %>
+      <% end %>
+    </div>
+  </div>
 </div>

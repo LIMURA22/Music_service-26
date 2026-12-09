@@ -1,0 +1,5 @@
+<% content_for :title, "Настройки сообщества" %>
+<%= organism :page_hero, compact: true, eyebrow: "Сообщества", accent: :pink, title: "Настройки" do %>
+  <%= atom :button, label: "К сообществу", url: community_path(@community), variant: :ghost, icon: :arrow_left %>
+<% end %>
+<div class="container page"><%= render "form", community: @community %></div>

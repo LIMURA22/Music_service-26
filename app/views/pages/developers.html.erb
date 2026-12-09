@@ -1,0 +1,64 @@
+<% content_for :title, "API для мини-приложения VK" %>
+<% endpoints = [
+  ["/api/v1", "Корень API: версия и список ресурсов"],
+  ["/api/v1/posts", "Лента одобренных постов. Фильтры: category, tag, type, author, community, q, sort, page, per_page"],
+  ["/api/v1/posts/:id", "Пост целиком: медиа, теги, хлебные крошки раздела, дерево комментариев"],
+  ["/api/v1/posts/:id/comments", "Комментарии поста с ответами"],
+  ["/api/v1/categories", "Дерево разделов базы знаний"],
+  ["/api/v1/categories/:slug", "Раздел и его подразделы"],
+  ["/api/v1/tags", "Теги с количеством постов"],
+  ["/api/v1/users/:id", "Публичный профиль музыканта (без email)"],
+  ["/api/v1/collab_boards", "Открытые объявления о коллаборациях"],
+  ["/api/v1/communities", "Сообщества по интересам"]
+] %>
+
+<%= organism :page_hero, eyebrow: "Для разработчиков", accent: :orange, title: "API для VK",
+             lead: "Открытое API только на чтение. На нём работает мини-приложение Melotoria во ВКонтакте." do %>
+  <%= atom :button, label: "Открыть /api/v1", url: "/api/v1", variant: :primary, icon: :code %>
+<% end %>
+
+<div class="container page stack stack--xl">
+  <div class="grid-3">
+    <%= molecule :feature_card, compact: true, title: "Только чтение", accent: :purple, icon: :eye,
+                 text: "GET-запросы, JSON-ответы. Никаких изменений данных из мини-приложения." %>
+    <%= molecule :feature_card, compact: true, title: "CORS для VK", accent: :pink, icon: :shield,
+                 text: "Запросы разрешены с доменов vk.com, vk-apps.com и vk.ru. Лимит — 120 запросов в минуту." %>
+    <%= molecule :feature_card, compact: true, title: "Пагинация", accent: :orange, icon: :folder,
+                 text: "page и per_page (до 50). Общее количество — в заголовке X-Total-Count и в блоке meta." %>
+  </div>
+
+  <section>
+    <%= molecule :section_heading, title: "Эндпоинты", size: :sm %>
+    <table class="endpoint-table">
+      <thead><tr><th>Метод</th><th>Адрес</th><th>Что вернёт</th></tr></thead>
+      <tbody>
+        <% endpoints.each do |path, text| %>
+          <tr>
+            <td><span class="method">GET</span></td>
+            <td><code><%= path.include?(":") ? path : link_to(path, path) %></code></td>
+            <td><%= text %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="grid-2">
+    <div class="stack">
+      <h3 class="h4">Пример запроса</h3>
+      <pre class="code-block"><code>GET /api/v1/posts?type=track&amp;sort=popular&amp;per_page=2</code></pre>
+      <p class="muted">Треки на фидбек, самые популярные сверху. Сортировки: new, popular, discussed, viewed.</p>
+    </div>
+    <div class="stack">
+      <h3 class="h4">Ответ</h3>
+<pre class="code-block"><code>{
+  "data": [
+    { "id": 7, "title": "…", "post_type": "track",
+      "likes_count": 12, "comments_count": 4,
+      "author": { "id": 2, "name": "Аня" } }
+  ],
+  "meta": { "page": 1, "per_page": 2, "total": 9 }
+}</code></pre>
+    </div>
+  </section>
+</div>

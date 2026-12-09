@@ -1,0 +1,8 @@
+<%# locals: (post:) -%>
+<% if user_signed_in? %>
+  <% saved = current_user.bookmarks.exists?(post: post) %>
+  <%= button_to post_bookmark_path(post), method: (saved ? :delete : :post),
+                class: ["action action--bookmark", ("is-on" if saved)].compact.join(" "), aria: { pressed: saved } do %>
+    <%= icon(:bookmark) %><span><%= saved ? "Сохранено" : "Сохранить" %></span>
+  <% end %>
+<% end %>

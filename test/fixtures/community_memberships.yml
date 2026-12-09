@@ -1,0 +1,5 @@
+anya_owner:
+  user: anya
+  community: moscow_guitarists
+  role: owner
+  created_at: <%= Time.current %>

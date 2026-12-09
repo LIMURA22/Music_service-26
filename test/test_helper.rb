@@ -9,7 +9,15 @@ module ActiveSupport
 
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
     fixtures :all
+  end
+end
 
-    # Add more helper methods to be used by all tests here...
+module ActionDispatch
+  class IntegrationTest
+    include Devise::Test::IntegrationHelpers
+
+    def json_body
+      JSON.parse(response.body)
+    end
   end
 end

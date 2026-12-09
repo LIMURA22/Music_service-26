@@ -1,0 +1,20 @@
+<%# locals: (title:, lead: nil, accent: :purple, points: nil) -%>
+<% points ||= ["Статьи и уроки от музыкантов", "Фидбек на свои треки", "Коллабы и сообщества по интересам"] %>
+<div class="container auth-shell">
+  <aside class="auth-shell__brand accent-<%= accent %>">
+    <%= atom :logo %>
+    <div class="stack stack--lg">
+      <p class="h2">Учись,<br>делись,<br>находи своих</p>
+      <ul class="auth-shell__points">
+        <% points.each do |point| %><li><%= icon(:check) %><%= point %></li><% end %>
+      </ul>
+    </div>
+  </aside>
+  <div class="auth-shell__form">
+    <div class="stack">
+      <h1 class="h2"><%= title %></h1>
+      <% if lead %><p class="lead"><%= lead %></p><% end %>
+    </div>
+    <%= yield %>
+  </div>
+</div>

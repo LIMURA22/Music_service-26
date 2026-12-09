@@ -1,0 +1,30 @@
+<%# locals: (user:) -%>
+<% profile = user.profile %>
+<section class="profile-hero">
+  <div class="container profile-hero__inner">
+    <%= atom :avatar, user: user, size: :xl %>
+    <div class="profile-hero__body">
+      <div class="row">
+        <% if profile&.experience_level.present? %><%= atom :badge, label: experience_label(profile.experience_level), accent: :orange, icon: :star %><% end %>
+        <% if user.admin? %><%= atom :badge, label: "Команда Melotoria", accent: :purple, icon: :shield %><% end %>
+      </div>
+      <h1 class="profile-hero__name"><%= user.display_name %></h1>
+      <% if profile&.bio.present? %><p class="profile-hero__bio"><%= profile.bio %></p><% end %>
+      <% if profile&.role_tag_list&.any? %>
+        <div class="tag-list"><% profile.role_tag_list.each do |role| %><%= atom :tag, label: role, size: :sm, accent: :pink %><% end %></div>
+      <% end %>
+      <div class="profile-hero__counters">
+        <div class="counter"><span class="counter__value"><%= user.posts.approved.count %></span><span class="counter__label">постов</span></div>
+        <div class="counter"><span class="counter__value"><%= user.followers.count %></span><span class="counter__label">подписчиков</span></div>
+        <div class="counter"><span class="counter__value"><%= user.followings.count %></span><span class="counter__label">подписок</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <% if current_user == user %>
+        <%= atom :button, label: "Редактировать", url: edit_profile_path, variant: :secondary, size: :md, icon: :edit %>
+      <% else %>
+        <%= molecule :follow_button, user: user %>
+      <% end %>
+    </div>
+  </div>
+</section>

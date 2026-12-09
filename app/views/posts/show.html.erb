@@ -1,117 +1,89 @@
-<% if @post.pending? %>
-  <div style="background: #fff3cd; color: #856404; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px;">
-    Этот пост на модерации. Его видишь только ты и админ.
-  </div>
-<% elsif @post.rejected? %>
-  <div style="background: #f8d7da; color: #721c24; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px;">
-    Этот пост отклонён администратором.
-  </div>
-<% end %>
+<% content_for :title, @post.title %>
+<% accent = post_type_accent(@post.post_type) %>
+<% crumbs = [["Лента", posts_path]] %>
+<% [@post.category&.parent, @post.category].compact.each { |c| crumbs << [c.name, posts_path(category: c.slug)] } %>
+<% crumbs << [@post.title.truncate(40), nil] %>
 
-<article class="post-show">
-  <div class="post-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid #eee; padding-bottom: 16px;">
-    
-    <div class="post-author" style="display: flex; align-items: center; gap: 12px;">
-      <% if @post.user&.avatar.present? %>
-        <%= image_tag @post.user.avatar.url, style: "width: 48px; height: 48px; border-radius: 50%; object-fit: cover;" %>
-      <% else %>
-        <div style="width: 48px; height: 48px; border-radius: 50%; background: #e8b44a; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #1a1a1a;">
-          <%= (@post.user&.display_name || "А").first.upcase %>
+<div class="container post-page">
+  <div class="with-aside">
+    <article class="accent-<%= accent %>">
+      <header class="post-head accent-<%= accent %>">
+        <%= molecule :breadcrumbs, items: crumbs %>
+        <div class="row">
+          <%= atom :post_type_badge, type: @post.post_type %>
+          <% unless @post.approved? %><%= atom :status_badge, post: @post %><% end %>
+          <% if @post.community %>
+            <%= link_to community_path(@post.community) do %><%= atom :badge, label: @post.community.name, icon: :users, accent: :white %><% end %>
+          <% end %>
         </div>
+        <h1 class="post-head__title"><%= @post.title %></h1>
+        <%= molecule :author, user: @post.user, time: @post.created_at, note: ru_plural(@post.views_count, "просмотр", "просмотра", "просмотров") %>
+      </header>
+
+      <% unless @post.approved? %>
+        <div class="moderation-note"><%= icon(:clock) %>Пост ещё не опубликован: его видите только вы и модераторы.</div>
       <% end %>
-      <div>
-        <div style="font-weight: 600; font-size: 16px;"><%= @post.user&.display_name || "Аноним" %></div>
-        <div class="post-meta" style="font-size: 13px; color: #999;">Опубликовано <%= @post.created_at.strftime("%d.%m.%Y") %></div>
+
+      <div class="post-body">
+        <%= organism :post_media, post: @post %>
+        <% if @post.description.present? %>
+          <div class="prose"><%= @post.description %></div>
+        <% end %>
+        <% if @post.tags.any? %>
+          <div class="tag-list">
+            <% @post.tags.each do |t| %><%= atom :tag, label: "##{t.name}", url: posts_path(tag: t.name), size: :sm, accent: accent %><% end %>
+          </div>
+        <% end %>
+
+        <div class="post-toolbar">
+          <div class="actions">
+            <% if @post.approved? %>
+              <%= molecule :like_button, likeable: @post %>
+              <%= link_to "#comments", class: "action" do %><span>Комментарии · <%= @post.comments_count %></span><% end %>
+              <%= molecule :bookmark_button, post: @post %>
+            <% end %>
+            <span class="stat"><%= ru_plural(@post.views_count, "просмотр", "просмотра", "просмотров") %></span>
+          </div>
+          <div class="actions">
+            <% if can?(:update, @post) %>
+              <%= atom :button, label: "Редактировать", url: edit_post_path(@post), variant: :ghost, size: :sm, icon: :edit %>
+            <% end %>
+            <% if can?(:destroy, @post) %>
+              <%= atom :button, label: "Удалить", url: post_path(@post), method: :delete, variant: :danger, size: :sm, icon: :trash, confirm: "Удалить пост навсегда?" %>
+            <% end %>
+          </div>
+        </div>
+
+        <% if @post.approved? && current_user.collections.any? %>
+          <%= form_with url: post_bookmark_path(@post), method: :post, class: "add-to-collection" do %>
+            <%= select_tag :collection_id, options_from_collection_for_select(current_user.collections, :id, :name),
+                           class: "input input--sm", aria: { label: "Коллекция" } %>
+            <%= atom :button, label: "В коллекцию", type: "submit", variant: :secondary, size: :sm, icon: :folder %>
+          <% end %>
+        <% end %>
       </div>
-    </div>
 
-    <div class="tags-container">
-      <% if @post.tags.any? %>
-        <% @post.tags.each do |tag| %>
-          <span class="tag-pill"><%= tag.name %></span>
-        <% end %>
+      <% if @post.approved? %>
+        <%= organism :comments_thread, post: @post %>
       <% end %>
-    </div>
-  </div>
+    </article>
 
-  <h1 style="font-size: 36px; margin-bottom: 24px;"><%= @post.title %></h1>
-
-  <% if @post.post_image.present? %>
-    <%= image_tag @post.post_image.url, class: "post-image", style: "border-radius: 16px; width: 100%; margin-bottom: 24px; max-height: 500px; object-fit: cover;" %>
-  <% end %>
-
-  <p class="description" style="font-size: 18px; line-height: 1.8; margin-bottom: 24px;">
-    <%= @post.description %>
-  </p>
-
-  <div class="post-actions">
-    <div class="like-wrapper">
-      <% if user_signed_in? %>
-        <% like = @post.likes.find_by(user: current_user) %>
-        <% if like %>
-         
-          <%= button_to post_like_path(@post, like), method: :delete, class: "like-btn liked", form_class: "inline-form" do %>
-            <svg class="heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span class="like-count"><%= @post.likes.count %></span>
+    <aside class="sidebar sticky">
+      <div class="panel">
+        <p class="panel__title">Автор</p>
+        <%= molecule :author, user: @post.user, note: @post.user&.profile&.instrument %>
+        <% if @post.user&.profile&.bio.present? %><p class="muted"><%= @post.user.profile.bio %></p><% end %>
+        <% if @post.user %><%= molecule :follow_button, user: @post.user %><% end %>
+      </div>
+      <% if @related.any? %>
+        <div class="sidebar-block">
+          <p class="sidebar-block__title">Ещё в разделе</p>
+          <% @related.each do |post| %>
+            <%= molecule :feature_card, compact: true, accent: post_type_accent(post.post_type), title: post.title.truncate(48),
+                         text: "#{post_type_label(post.post_type)} · #{post.likes_count} ♥", url: post_path(post) %>
           <% end %>
-        <% else %>
-          
-          <%= button_to post_likes_path(@post), method: :post, class: "like-btn", form_class: "inline-form" do %>
-            <svg class="heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span class="like-count"><%= @post.likes.count %></span>
-          <% end %>
-        <% end %>
-      <% else %>
-        
-        <div class="like-btn" style="cursor: default;">
-          <svg class="heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          <span class="like-count"><%= @post.likes.count %></span>
         </div>
       <% end %>
-    </div>
-
-    <% if user_signed_in? && (current_user.admin? || @post.user_id == current_user.id) %>
-      <%= link_to "Редактировать", edit_post_path(@post), class: "btn btn-secondary" %>
-    <% end %>
-    
-    <% if user_signed_in? && current_user.admin? %>
-      <%= button_to "Удалить", @post, method: :delete, class: "btn btn-danger", form_class: "inline-form", data: { turbo_confirm: "Точно удалить пост?" } %>
-    <% end %>
-    
-    <%= link_to "Все посты", posts_path, class: "btn btn-primary" %>
+    </aside>
   </div>
-</article>
-
-<section class="comments-section" style="margin-top: 40px;">
-  <h2>Комментарии (<%= @post.comments.count %>)</h2>
-  
-  <div id="comments" style="margin-bottom: 32px;">
-    <% if @post.comments.any? %>
-      <%= render @post.comments %>
-    <% else %>
-      <p style="color: #999;">Пока нет комментариев. Будь первым!</p>
-    <% end %>
-  </div>
-
-  <div class="comment-form">
-    <% if user_signed_in? %>
-      <h3 style="margin-bottom: 16px;">Добавить комментарий:</h3>
-      <%= form_with(model: [@post, @comment]) do |form| %>
-        <div class="form-group">
-          <%= form.text_area :body, placeholder: "Напиши свой комментарий..."%>
-        </div>
-        <%= form.submit "Отправить", class: "btn btn-primary" %>
-      <% end %>
-    <% else %>
-      <p>
-        Чтобы оставить комментарий, <%= link_to "войдите", new_user_session_path %> или <%= link_to "зарегистрируйтесь", new_user_registration_path %>.
-      </p>
-    <% end %>
-  </div>
-</section>
+</div>

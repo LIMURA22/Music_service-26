@@ -1,57 +1,32 @@
-<h2>Редактировать профиль</h2>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <p><%= f.label :email, "Email" %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :name, "Имя или ник" %></p>
-    <p><%= f.text_field :name %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :avatar, "Аватарка" %></p>
-    <% if resource.avatar.present? %>
-      <p><%= image_tag resource.avatar.url, style: "width: 80px; height: 80px; border-radius: 50%; object-fit: cover;" %></p>
-    <% end %>
-    <p><%= f.file_field :avatar %></p>
-  </div>
-
-
-  <div class="field" style="margin: 20px 0; padding: 15px; background: #f9f9f9; border-radius: 8px;">
-    <%= f.check_box :is_searchable %>
-    <%= f.label :is_searchable, "Показывать мой профиль в поиске музыкантов (отключите для приватности)", class: "text-black" %>
-  </div>
-
-
-  <div class="field">
-    <p><%= f.label :password %> <i>(оставьте пустым, если не хотите менять)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-    <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> символов минимум</em></p>
-    <% end %>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation, "Подтверждение пароля" %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :current_password, "Текущий пароль" %> <i>(нужен для сохранения изменений)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Сохранить изменения" %>
-  </div>
+<% content_for :title, "Почта и пароль" %>
+<%= organism :page_hero, compact: true, eyebrow: "Настройки", title: "Почта и пароль",
+             lead: "Данные для входа. Чтобы сохранить изменения, введи текущий пароль." do %>
+  <%= atom :button, label: "Профиль музыканта", url: edit_profile_path, variant: :ghost, icon: :user %>
 <% end %>
 
-<h3>Удалить аккаунт</h3>
-<p>Не хотите оставаться с нами? <%= button_to "Удалить аккаунт", registration_path(resource_name), data: { turbo_confirm: "Вы уверены?" }, method: :delete %></p>
+<div class="container page">
+  <div class="form-layout">
+    <div class="stack stack--lg">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "stack stack--lg" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+        <%= organism :form_panel, title: "Вход в аккаунт" do %>
+          <%= f.field :email, as: :email_field, label_text: "Email", autocomplete: "email" %>
+          <div class="form-row">
+            <%= f.field :password, as: :password_field, label_text: "Новый пароль", autocomplete: "new-password", hint: "Оставь пустым, если не меняешь" %>
+            <%= f.field :password_confirmation, as: :password_field, label_text: "Ещё раз", autocomplete: "new-password" %>
+          </div>
+          <%= f.field :current_password, as: :password_field, label_text: "Текущий пароль", autocomplete: "current-password", hint: "Нужен, чтобы сохранить изменения" %>
+        <% end %>
+        <div class="form-actions"><%= f.primary "Сохранить" %></div>
+      <% end %>
 
-<%= link_to "Назад", :back %>
+      <%= organism :form_panel, title: "Удалить аккаунт", text: "Посты останутся без автора, лайки и подписки удалятся. Это нельзя отменить." do %>
+        <div><%= atom :button, label: "Удалить аккаунт", url: registration_path(resource_name), method: :delete, variant: :danger, icon: :trash, confirm: "Точно удалить аккаунт?" %></div>
+      <% end %>
+    </div>
+    <aside class="tip-card accent-purple sticky">
+      <p class="h4">Имя, аватар и соцсети</p>
+      <ul><li>меняются в <%= link_to "профиле музыканта", edit_profile_path, class: "link" %></li></ul>
+    </aside>
+  </div>
+</div>

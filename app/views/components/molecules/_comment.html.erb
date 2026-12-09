@@ -1,0 +1,35 @@
+<%# locals: (comment:, post:, depth: 0) -%>
+<div class="comment-node" id="<%= dom_id(comment) %>">
+  <article class="comment">
+    <div class="comment__head">
+      <%= molecule :author, user: comment.user, time: comment.created_at, size: :sm %>
+      <% if user_signed_in? && can?(:destroy, comment) %>
+        <%= button_to post_comment_path(post, comment), method: :delete, class: "action action--sm",
+                      form: { data: { turbo_confirm: "Удалить комментарий?" } }, title: "Удалить" do %>
+          Удалить
+        <% end %>
+      <% end %>
+    </div>
+    <p class="comment__body"><%= comment.body %></p>
+    <div class="comment__actions">
+      <%= molecule :like_button, likeable: comment, size: :sm %>
+      <% if user_signed_in? && depth < 3 %>
+        <details class="comment__reply">
+          <summary class="action action--sm"><%= icon(:reply) %>Ответить</summary>
+          <%= form_with model: [post, Comment.new], class: "comment__reply-form" do |f| %>
+            <%= f.hidden_field :parent_id, value: comment.id %>
+            <%= f.text_area :body, class: "input", rows: 3, required: true, placeholder: "Ответ для #{comment.user&.display_name}…", aria: { label: "Текст ответа" } %>
+            <div><%= f.primary "Ответить", class: "btn--sm" %></div>
+          <% end %>
+        </details>
+      <% end %>
+    </div>
+  </article>
+  <% if comment.replies.any? %>
+    <div class="comment-replies">
+      <% comment.replies.includes(:user).each do |reply| %>
+        <%= molecule :comment, comment: reply, post: post, depth: depth + 1 %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

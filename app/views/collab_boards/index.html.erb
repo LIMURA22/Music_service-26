@@ -1,37 +1,25 @@
-<div class="collab-page">
-  <div class="collab-header">
-    <h1>Поиск коллабораций</h1>
-    <p>Найди музыкантов, соавторов или группу для совместного творчества</p>
-    
-    
-    <%= link_to "Создать объявление", new_collab_board_path, class: "btn-primary" %>
-  </div>
+<% content_for :title, "Коллаборации" %>
+<%= organism :page_hero, compact: true, eyebrow: "Найди своих", accent: :orange, title: "Коллаборации",
+             lead: "Ищешь вокалиста, битмейкера или гитариста для трека? Размести объявление или откликнись на чужое." do %>
+  <%= atom :button, label: "Разместить объявление", url: new_collab_board_path, variant: :primary, icon: :plus %>
+<% end %>
 
-  
-  <div class="search-bar">
-    <%= form_with url: collab_boards_path, method: :get, local: true, style: "display: flex; gap: 12px; width: 100%;" do |f| %>
-      <%= f.text_field :looking_for, placeholder: "Кого ищешь? (например, бас-гитариста)", value: params[:looking_for] %>
-      <%= f.text_field :city, placeholder: "Город", value: params[:city] %>
-      <!-- Кнопка "Найти" с классом btn-primary -->
-      <%= f.submit "Найти", class: "btn-primary" %>
-    <% end %>
-  </div>
+<div class="container page">
+  <%= form_with url: collab_boards_path, method: :get, class: "search-row search-row--spaced", data: { turbo_action: "advance" } do %>
+    <div class="input-wrap">
+      <%= icon(:search) %>
+      <%= search_field_tag :search, params[:search], class: "input", placeholder: "Кого ищем: вокалист, барабанщик…", aria: { label: "Поиск" } %>
+    </div>
+    <%= text_field_tag :city, params[:city], class: "input", placeholder: "Город", aria: { label: "Город" } %>
+    <%= atom :button, label: "Найти", type: "submit" %>
+  <% end %>
 
-  <div class="collab-grid">
-    <% if @collab_boards.any? %>
-      <% @collab_boards.each do |board| %>
-        <div class="collab-card">
-          <h2><%= board.title %></h2>
-          <div class="collab-meta">Ищет: <%= board.looking_for %> | Город: <%= board.city %></div>
-          <div class="collab-desc"><%= truncate(board.description, length: 150) %></div>
-          <div class="collab-footer">
-            <span>Автор: <%= board.user&.display_name %></span>
-            <%= link_to "Откликнуться", board, class: "btn-outline" %>
-          </div>
-        </div>
-      <% end %>
-    <% else %>
-      <div class="empty-state">Пока нет объявлений. Будь первым!</div>
-    <% end %>
-  </div>
+  <% if @collab_boards.any? %>
+    <div class="feed feed--3">
+      <% @collab_boards.each do |board| %><%= molecule :collab_card, board: board %><% end %>
+    </div>
+  <% else %>
+    <%= molecule :empty_state, title: "Объявлений не найдено", text: "Измени запрос или размести своё объявление первым.",
+                 icon: :collab, action_label: "Разместить объявление", action_url: new_collab_board_path %>
+  <% end %>
 </div>

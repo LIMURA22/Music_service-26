@@ -1,0 +1,11 @@
+<%# locals: (title:, eyebrow: nil, text: nil, accent: :purple, action_label: nil, action_url: nil, size: nil, tag: :h2) -%>
+<div class="section-heading <%= "section-heading--#{size}" if size %>">
+  <div class="section-heading__body">
+    <% if eyebrow %><span class="section-heading__eyebrow"><%= atom :tag, label: eyebrow, accent: accent, size: :sm %></span><% end %>
+    <%= content_tag tag, title, class: "h2" %>
+    <% if text %><p class="section-heading__text"><%= text %></p><% end %>
+  </div>
+  <% if action_label %>
+    <%= atom :button, label: action_label, url: action_url, variant: :secondary, size: :md, icon: :arrow_right %>
+  <% end %>
+</div>

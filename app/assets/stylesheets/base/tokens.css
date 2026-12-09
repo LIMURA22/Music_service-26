@@ -1,0 +1,56 @@
+:root {
+  --c-purple: #b04eff;
+  --c-purple-button: #af4cff;
+  --c-pink: #d7057a;
+  --c-orange: #f04e1f;
+
+  --c-black: #1b1b1b;
+  --c-surface: #222222;
+  --c-footer: #141414;
+  --c-white: #ffffff;
+
+  --c-purple-tint: rgba(175, 76, 255, 0.2);
+  --c-purple-tint-strong: rgba(175, 76, 255, 0.26);
+  --c-pink-tint: rgba(215, 5, 122, 0.2);
+  --c-orange-tint: rgba(240, 78, 31, 0.2);
+  --c-text: #ffffff;
+  --c-text-85: rgba(255, 255, 255, 0.85);
+  --c-text-70: rgba(255, 255, 255, 0.7);
+  --c-text-65: rgba(255, 255, 255, 0.65);
+  --c-text-50: rgba(255, 255, 255, 0.5);
+  --c-placeholder: #8e8794;
+  --c-line: rgba(255, 255, 255, 0.12);
+  --c-line-strong: rgba(255, 255, 255, 0.3);
+
+  --font-display: "Actay Wide", "Golos Text", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-h1: 120px;
+  --fs-h2: 72px;
+  --fs-h3: 40px;
+  --fs-h4: 28px;
+  --fs-lead: 28px;
+  --fs-regular: 20px;
+  --fs-body: 18px;
+  --fs-caption: 16px;
+  --fs-small: 14px;
+
+  --radius-control: 20px;
+  --radius-card-sm: 20px;
+  --radius-post: 28px;
+  --radius-feature: 32px;
+  --radius-photo: 38px;
+  --border-control: 2px;
+  --border-secondary: 4px;
+  --border-card: 6px;
+  --border-photo: 7px;
+
+  --container: 1280px;
+  --gutter: 80px;
+  --gap: 24px;
+  --section-gap: 140px;
+  --header-height: 104px;
+
+  --transition: 160ms ease;
+}
+

@@ -1,0 +1,22 @@
+<details class="dropdown" data-controller="dropdown" data-action="click@window->dropdown#closeOutside">
+  <summary>
+    <%= atom :avatar, user: current_user, size: :sm %>
+    <span><%= current_user.display_name %></span>
+    <%= icon(:chevron_down, size: :sm) %>
+  </summary>
+  <div class="dropdown__menu">
+    <%= link_to user_path(current_user), class: "dropdown__item" do %><%= icon(:user) %>Мой профиль<% end %>
+    <%= link_to my_posts_path, class: "dropdown__item" do %><%= icon(:article) %>Мои посты<% end %>
+    <%= link_to collections_path, class: "dropdown__item" do %><%= icon(:bookmark) %>Сохранённое<% end %>
+    <%= link_to new_post_path, class: "dropdown__item" do %><%= icon(:plus) %>Новый пост<% end %>
+    <%= link_to edit_profile_path, class: "dropdown__item" do %><%= icon(:settings) %>Настройки профиля<% end %>
+    <% if current_user.admin? %>
+      <div class="dropdown__divider"></div>
+      <p class="dropdown__label">Модерация</p>
+      <%= link_to admin_posts_path, class: "dropdown__item" do %><%= icon(:shield) %>Посты на проверке<% end %>
+      <%= link_to admin_comments_path, class: "dropdown__item" do %><%= icon(:comment) %>Комментарии<% end %>
+    <% end %>
+    <div class="dropdown__divider"></div>
+    <%= button_to destroy_user_session_path, method: :delete do %><%= icon(:logout) %>Выйти<% end %>
+  </div>
+</details>

@@ -1,0 +1,21 @@
+<%= form_with model: community, class: "form-layout" do |f| %>
+  <div class="stack stack--lg">
+    <%= f.error_summary %>
+    <%= organism :form_panel, title: "О сообществе" do %>
+      <%= f.field :name, label_text: "Название", placeholder: "Гитаристы Москвы" %>
+      <%= f.field :description, as: :text_area, label_text: "Описание", rows: 6, placeholder: "Для кого это сообщество и о чём здесь говорят" %>
+    <% end %>
+    <div class="form-actions">
+      <%= f.primary(community.new_record? ? "Создать" : "Сохранить") %>
+      <%= atom :button, label: "Отмена", url: (community.persisted? ? community_path(community) : communities_path), variant: :ghost %>
+    </div>
+  </div>
+  <aside class="tip-card accent-pink sticky">
+    <p class="h4">Хорошее сообщество</p>
+    <ul>
+      <li>объединяет по одному признаку: город, жанр или инструмент</li>
+      <li>понятно из названия</li>
+      <li>ты станешь его создателем</li>
+    </ul>
+  </aside>
+<% end %>

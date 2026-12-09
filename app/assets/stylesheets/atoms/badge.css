@@ -1,0 +1,23 @@
+.badge {
+  --accent: var(--c-purple);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-tint, var(--c-purple-tint));
+  border: 2px solid var(--accent);
+  color: var(--c-white);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge .icon { width: 14px; height: 14px; }
+
+.badge--approved,
+.badge--open { --accent: #3ccf7a; --accent-tint: rgba(60, 207, 122, .16); }
+.badge--pending { --accent: #ffb020; --accent-tint: rgba(255, 176, 32, .16); }
+.badge--rejected,
+.badge--closed { --accent: rgba(255, 255, 255, .4); --accent-tint: rgba(255, 255, 255, .06); color: var(--c-text-70); }

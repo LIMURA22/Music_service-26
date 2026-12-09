@@ -1,10 +1,47 @@
-<p style="color: green"><%= notice %></p>
-
-<%= render @collab_board %>
-
-<div>
-  <%= link_to "Edit this collab board", edit_collab_board_path(@collab_board) %> |
-  <%= link_to "Back to collab boards", collab_boards_path %>
-
-  <%= button_to "Destroy this collab board", @collab_board, method: :delete %>
+<% content_for :title, @collab_board.title %>
+<% closed = @collab_board.status == "closed" %>
+<div class="container post-page">
+  <div class="with-aside">
+    <article>
+      <header class="post-head">
+        <%= molecule :breadcrumbs, items: [["Коллаборации", collab_boards_path], [@collab_board.title.truncate(40), nil]] %>
+        <div class="row">
+          <%= atom :badge, label: UiHelper::COLLAB_STATUS_LABELS.fetch(@collab_board.status.to_s, @collab_board.status), status: @collab_board.status %>
+          <% if @collab_board.genre.present? %><%= atom :badge, label: @collab_board.genre, accent: :orange, icon: :music %><% end %>
+        </div>
+        <h1 class="post-head__title"><%= @collab_board.title %></h1>
+        <%= molecule :author, user: @collab_board.user, time: @collab_board.created_at %>
+      </header>
+      <div class="post-body">
+        <% if @collab_board.looking_for.present? %>
+          <%= molecule :feature_card, title: "Ищем", text: @collab_board.looking_for, accent: :orange, icon: :search %>
+        <% end %>
+        <% if @collab_board.description.present? %><div class="prose"><%= @collab_board.description %></div><% end %>
+        <div class="post-toolbar">
+          <div class="actions">
+            <%= atom :button, label: "Все объявления", url: collab_boards_path, variant: :ghost, size: :sm, icon: :arrow_left %>
+          </div>
+          <% if can?(:update, @collab_board) %>
+            <div class="actions">
+              <%= atom :button, label: "Редактировать", url: edit_collab_board_path(@collab_board), variant: :ghost, size: :sm, icon: :edit %>
+              <%= atom :button, label: "Удалить", url: collab_board_path(@collab_board), method: :delete, variant: :danger, size: :sm, icon: :trash, confirm: "Удалить объявление?" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </article>
+    <aside class="panel sticky">
+      <p class="panel__title">Детали</p>
+      <ul class="info-list" role="list">
+        <li><%= icon(:pin) %><%= @collab_board.city.presence || "Город не указан" %></li>
+        <li><%= icon(:clock) %><%= @collab_board.deadline ? "Откликнуться до #{ru_date(@collab_board.deadline)}" : "Без дедлайна" %></li>
+        <li><%= icon(:calendar) %>Опубликовано <%= ru_date(@collab_board.created_at) %></li>
+      </ul>
+      <% if closed %>
+        <p class="muted">Набор закрыт — автор уже нашёл, кого искал.</p>
+      <% elsif @collab_board.user %>
+        <%= atom :button, label: "Профиль автора", url: user_path(@collab_board.user), variant: :primary, block: true, icon: :user %>
+      <% end %>
+    </aside>
+  </div>
 </div>

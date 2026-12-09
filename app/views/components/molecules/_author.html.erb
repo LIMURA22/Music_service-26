@@ -1,0 +1,14 @@
+<%# locals: (user:, time: nil, size: :md, note: nil) -%>
+<div class="author <%= 'author--sm' if size == :sm %>">
+  <%= atom :avatar, user: user, size: size %>
+  <div>
+    <% if user %>
+      <%= link_to user.display_name, user_path(user), class: "author__name" %>
+    <% else %>
+      <span class="author__name">Удалённый пользователь</span>
+    <% end %>
+    <% if time || note %>
+      <span class="author__date"><%= [note, (ru_ago(time) if time)].compact.join(" · ") %></span>
+    <% end %>
+  </div>
+</div>

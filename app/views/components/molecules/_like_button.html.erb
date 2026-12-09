@@ -1,0 +1,14 @@
+<%# locals: (likeable:, size: nil) -%>
+<% classes = ["action", ("action--#{size}" if size)].compact %>
+<% path = likeable.is_a?(Comment) ? post_comment_like_path(likeable.post_id, likeable) : post_like_path(likeable) %>
+<% if user_signed_in? %>
+  <% liked = likeable.likes.exists?(user: current_user) %>
+  <%= button_to path, method: (liked ? :delete : :post), class: (classes + [("is-on" if liked)]).compact.join(" "),
+                      title: (liked ? "Убрать лайк" : "Нравится"), aria: { pressed: liked } do %>
+    <span>Нравится · <%= likeable.likes_count %></span>
+  <% end %>
+<% else %>
+  <%= link_to new_user_session_path, class: classes.join(" "), title: "Войди, чтобы поставить лайк" do %>
+    <span>Нравится · <%= likeable.likes_count %></span>
+  <% end %>
+<% end %>

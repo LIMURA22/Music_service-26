@@ -1,89 +1,70 @@
-<div class="page-container promo-page">
-  <section class="promo-hero">
-    <div class="promo-hero-text">
-      <h2 class="promo-overhead font-headline">МЕДИАСЕРВИС</h2>
-      <h1 class="promo-title">Melotoria</h1>
-      <span class="promo-subheadline font-headline">ДЛЯ МУЗЫКАНТОВ</span>
-      
-      <div class="promo-subtitle-desc">
-        <p>Всё, что нужно музыканту, в одном месте: учись, делись, находи своих</p>
-      </div>
+<% content_for :title, "Медиасервис для музыкантов" %>
 
-      <!-- Mobile Guitar Placeholder -->
-      <div class="mobile-hero-image">
-        <%= image_tag "guitar2.png", alt: "Гитара" %>
-      </div>
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__body">
+      <%= atom :tag, label: "Скоро запуск", accent: :pink, size: :sm %>
+      <h1 class="h1">Учись, делись, находи своих</h1>
+      <p class="lead">Melotoria — медиасервис для музыкантов. Всё, что нужно музыканту, в одном месте: знания, фидбек на треки и единомышленники.</p>
+      <%= molecule :subscribe_form %>
+      <p class="hero__note">Подпишись на рассылку и узнай о запуске раньше всех. Без спама.</p>
+    </div>
+  </div>
+</section>
 
-      <div class="promo-subscribe">
-        <p>Подпишись на рассылку и узнай о запуске раньше всех!</p>
-        <form class="subscribe-form" onsubmit="event.preventDefault();">
-          <input type="email" class="subscribe-input" placeholder="Твой E-mail" required>
-          <button type="submit" class="subscribe-btn">Отправить</button>
-        </form>
-        <!-- Чекбокс согласия -->
-        <div class="consent-block">
-          <label class="consent-label">
-            <input type="checkbox" required class="consent-checkbox">
-            <span>Я согласен на обработку персональных данных</span>
-          </label>
-        </div>
+<div class="container">
+  <section class="section">
+    <%= molecule :section_heading, eyebrow: "Что внутри", title: "Всё для роста музыканта",
+                 text: "Структурированная база знаний от новичка до профи и живое сообщество вокруг неё." %>
+    <div class="grid-3">
+      <%= molecule :feature_card, title: "Теория", accent: :purple, icon: :article,
+                   text: "Ноты, аккорды, лады, ритм, табы, история. Всё, чтобы понимать музыку." %>
+      <%= molecule :feature_card, title: "Инструменты", accent: :pink, icon: :music,
+                   text: "Гитара, пианино, вокал, барабаны, скрипка. От базовых приёмов до сложных техник." %>
+      <%= molecule :feature_card, title: "Продакшн", accent: :orange, icon: :settings,
+                   text: "Reaper, Ableton, сведение, мастеринг, запись, оборудование. Всё про то, как сделать трек." %>
+      <%= molecule :feature_card, title: "Треки", accent: :pink, icon: :heart,
+                   text: "Загружай свои работы, получай фидбек, слушай других." %>
+      <%= molecule :feature_card, title: "Сообщество", accent: :orange, icon: :users,
+                   text: "Находи коллаборации, вступай в группы, общайся с музыкантами из своего города." %>
+      <%= molecule :feature_card, title: "Индустрия", accent: :purple, icon: :star,
+                   text: "Как выпустить трек, получить роялти, найти лейбл. Всё, что происходит в индустрии." %>
+    </div>
+  </section>
+
+  <section class="section">
+    <%= molecule :section_heading, eyebrow: "Как это работает", title: "Три шага", accent: :orange %>
+    <div class="steps">
+      <div class="step accent-purple">
+        <span class="step__num">01</span>
+        <h3 class="step__title">Учись</h3>
+        <p class="step__text">Читай статьи и смотри видео-уроки в разделах базы знаний. Ищи по тегам и сортируй по популярности.</p>
+      </div>
+      <div class="step accent-pink">
+        <span class="step__num">02</span>
+        <h3 class="step__title">Делись</h3>
+        <p class="step__text">Выкладывай треки на фидбек и свои статьи. Отвечай на комментарии, ставь лайки, сохраняй лучшее в коллекции.</p>
+      </div>
+      <div class="step accent-orange">
+        <span class="step__num">03</span>
+        <h3 class="step__title">Находи своих</h3>
+        <p class="step__text">Вступай в сообщества, подписывайся на музыкантов и откликайся на объявления о коллаборациях.</p>
       </div>
     </div>
   </section>
 
-  <section class="promo-community">
-    <div class="community-header">
-      <h2 class="font-headline community-title">
-         МЫ — ЖИВОЕ СООБЩЕСТВО,<br>
-         <span class="community-title-2">ОБЪЕДИНЯЮЩЕЕ МУЗЫКАНТОВ <span class="text-green">ВСЕХ УРОВНЕЙ</span></span>
-      </h2>
-      <p class="community-desc">
-        Здесь каждый сможет учиться, делиться своим творчеством, знаниями, находить учеников, новых друзей и единомышленников для совместного творчества
-      </p>
-    </div>
-
-    <div class="promo-cards-grid">
-       <%= image_tag "post1.png", alt: "Пост 1", class: "promo-card-img card-img-1" %>
-       <%= image_tag "post2.png", alt: "Пост 2", class: "promo-card-img card-img-2" %>
-       <%= image_tag "post3.png", alt: "Пост 3", class: "promo-card-img card-img-3" %>
-    </div>
-  </section>
-
-  <section class="promo-features-ladder">
-    <div class="ladder-decor"><%= image_tag "guitar1.png", alt: "Гитара" %></div>
-    
-    <div class="ladder-steps">
-      <div class="ladder-step step-left">
-        <h3 class="font-headline ladder-title">ПОЛУЧАЙ <span class="text-green">ЗНАНИЯ</span></h3>
-        <p>Теория музыки, инструменты, продакшн. Всё структурировано — от новичка до профи</p>
+  <section class="section">
+    <%= molecule :section_heading, eyebrow: "Свежие посты", title: "Уже на платформе", accent: :pink,
+                 action_label: (team_member? ? "Вся лента" : nil), action_url: posts_path %>
+    <% if @latest_posts.any? %>
+      <div class="feed feed--3">
+        <% @latest_posts.each do |post| %>
+          <%= molecule :post_card, post: post %>
+        <% end %>
       </div>
-      
-      <div class="ladder-step step-center">
-        <h3 class="font-headline ladder-title">ПОГРУЖАЙСЯ В <span class="text-green">ТВОРЧЕСТВО</span></h3>
-        <p>Делись своими знаниями в музыке, своими треками и получай обратную связь, знакомься с творчеством других</p>
-      </div>
-      
-      <div class="ladder-step step-right">
-        <h3 class="font-headline ladder-title">НАХОДИ <span class="text-green">СВОИХ</span></h3>
-        <p>Находи единомышленников, учеников, друзей. Тех, с кем можно сделать коллаборацию</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="promo-join-footer">
-    <h2 class="font-headline join-big-title">ПРИСОЕДИНЯЙСЯ!</h2>
-    <p class="join-subtitle">Подпишись на рассылку и узнай о запуске раньше всех!</p>
-    
-    <form class="subscribe-form" onsubmit="event.preventDefault();">
-      <input type="email" class="subscribe-input" placeholder="Твой E-mail" required>
-      <button type="submit" class="subscribe-btn-white">Отправить</button>
-    </form>
-    <!-- Чекбокс согласия -->
-    <div class="consent-block">
-      <label class="consent-label">
-        <input type="checkbox" required class="consent-checkbox">
-        <span>Я согласен на обработку персональных данных</span>
-      </label>
-    </div>
+    <% else %>
+      <%= molecule :empty_state, title: "Скоро здесь появятся посты", text: "Команда готовит первые статьи и уроки к запуску.", icon: :article %>
+    <% end %>
   </section>
 </div>
+<div class="section"></div>

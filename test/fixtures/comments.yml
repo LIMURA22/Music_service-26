@@ -1,9 +1,18 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+root_comment:
+  body: Отличный разбор, спасибо!
+  post: guitar_basics
+  user: admin
+  created_at: <%= 1.hour.ago %>
 
-one:
-  body: MyText
-  post: one
+reply:
+  body: Рада, что пригодилось
+  post: guitar_basics
+  user: anya
+  parent: root_comment
+  likes_count: 0
 
-two:
-  body: MyText
-  post: two
+deleted_comment:
+  body: Спам
+  post: guitar_basics
+  user: max
+  deleted_at: <%= 1.hour.ago %>

@@ -1,0 +1,26 @@
+.nav-link {
+  position: relative;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--c-white);
+  opacity: .85;
+  transition: opacity var(--transition), color var(--transition);
+}
+
+.nav-link:hover { opacity: 1; }
+
+.nav-link.is-active {
+  opacity: 1;
+}
+
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c-purple);
+}

@@ -1,12 +1,5 @@
-<% content_for :title, "Editing collab board" %>
-
-<h1>Editing collab board</h1>
-
-<%= render "form", collab_board: @collab_board %>
-
-<br>
-
-<div>
-  <%= link_to "Show this collab board", @collab_board %> |
-  <%= link_to "Back to collab boards", collab_boards_path %>
-</div>
+<% content_for :title, "Редактирование объявления" %>
+<%= organism :page_hero, compact: true, eyebrow: "Коллаборации", accent: :orange, title: "Редактирование" do %>
+  <%= atom :button, label: "К объявлению", url: collab_board_path(@collab_board), variant: :ghost, icon: :arrow_left %>
+<% end %>
+<div class="container page"><%= render "form", collab_board: @collab_board %></div>

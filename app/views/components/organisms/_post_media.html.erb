@@ -1,0 +1,25 @@
+<%# locals: (post:) -%>
+<% if post.audio_file.present? %>
+  <div class="audio-player">
+    <span class="audio-player__icon"><%= icon(:music) %></span>
+    <div class="audio-player__body">
+      <span class="audio-player__title"><%= post.title %></span>
+      <audio controls preload="metadata" src="<%= post.audio_file.url %>"></audio>
+    </div>
+  </div>
+<% end %>
+<% if post.video_url.present? %>
+  <% if (embed = video_embed_url(post.video_url)) %>
+    <div class="video-embed">
+      <iframe src="<%= embed %>" title="<%= post.title %>" loading="lazy" allowfullscreen
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  <% else %>
+    <%= link_to post.video_url, class: "video-link", target: "_blank", rel: "noopener" do %>
+      <%= icon(:video, size: :lg) %> Смотреть видео <%= icon(:arrow_right) %>
+    <% end %>
+  <% end %>
+<% end %>
+<% if post.post_image.present? %>
+  <figure class="post-cover"><%= image_tag post.post_image.url, alt: post.title %></figure>
+<% end %>

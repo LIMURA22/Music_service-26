@@ -1,0 +1,2 @@
+<%# locals: (post:) -%>
+<%= atom :badge, label: UiHelper::POST_STATUS_LABELS.fetch(post.status.to_s, post.status), status: post.status %>

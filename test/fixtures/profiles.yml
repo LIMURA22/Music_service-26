@@ -1,0 +1,14 @@
+admin_profile:
+  user: admin
+
+anya_profile:
+  user: anya
+  bio: Гитаристка-самоучка
+  city: Москва
+  instrument: Гитара
+  experience_level: beginner
+  role_tags: "гитарист, вокалист"
+  links: "https://vk.com/anya\nhttps://t.me/anya_guitar"
+
+max_profile:
+  user: max

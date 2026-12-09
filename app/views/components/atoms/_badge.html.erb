@@ -1,0 +1,3 @@
+<%# locals: (label:, accent: nil, status: nil, icon: nil) -%>
+<% classes = ["badge", ("accent-#{accent}" if accent), ("badge--#{status}" if status)].compact.join(" ") %>
+<span class="<%= classes %>"><%= icon(icon, size: :sm) if icon %><%= label %></span>

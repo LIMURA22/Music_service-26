@@ -1,0 +1,11 @@
+<%# locals: (label:, url: nil, variant: :primary, size: nil, icon: nil, method: nil, data: {}, block: false, type: "button", confirm: nil) -%>
+<% classes = ["btn", "btn--#{variant}", ("btn--#{size}" if size), ("btn--block" if block)].compact.join(" ") %>
+<% content = safe_join([(icon(icon) if icon), tag.span(label)].compact) %>
+<% data = confirm ? data.merge(turbo_confirm: confirm) : data %>
+<% if url && method %>
+  <%= button_to url, method: method, class: classes, form: { data: data } do %><%= content %><% end %>
+<% elsif url %>
+  <%= link_to url, class: classes, data: data do %><%= content %><% end %>
+<% else %>
+  <%= button_tag type: type, class: classes, data: data do %><%= content %><% end %>
+<% end %>

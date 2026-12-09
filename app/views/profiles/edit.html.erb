@@ -1,0 +1,54 @@
+<% content_for :title, "Настройки профиля" %>
+<%= organism :page_hero, compact: true, eyebrow: "Настройки", title: "Мой профиль",
+             lead: "Так тебя увидят другие музыканты." do %>
+  <%= atom :button, label: "Смотреть профиль", url: user_path(@user), variant: :ghost, icon: :eye %>
+<% end %>
+
+<div class="container page">
+  <%= form_with model: @user, url: profile_path, method: :patch, class: "form-layout" do |f| %>
+    <div class="stack stack--lg">
+      <%= f.error_summary %>
+      <%= organism :form_panel, title: "Аккаунт", text: "Имя и фото видны всем. Email никогда не показывается." do %>
+        <div class="row row--lg">
+          <%= atom :avatar, user: @user, size: :lg %>
+          <div class="grow"><%= f.field :avatar, as: :file_field, label_text: "Аватар", accept: "image/*" %></div>
+        </div>
+        <%= f.field :name, label_text: "Имя или псевдоним", placeholder: "Как тебя называть?" %>
+        <div class="form-row">
+          <%= f.field :telegram, label_text: "Telegram", placeholder: "@username" %>
+          <%= f.field :vk, label_text: "ВКонтакте", placeholder: "id или короткое имя" %>
+        </div>
+        <%= f.check :is_searchable, label: "Показывать меня в поиске музыкантов" %>
+      <% end %>
+
+      <%= f.fields_for :profile do |p| %>
+        <%= organism :form_panel, title: "Музыкант", text: "Расскажи, чем занимаешься — это поможет найти единомышленников." do %>
+          <%= p.field :bio, label_text: "Коротко о себе", placeholder: "Гитаристка, пишу инди-поп", hint: "До 160 символов — видно в шапке профиля" %>
+          <div class="form-row">
+            <%= p.field :instrument, label_text: "Инструмент", placeholder: "Гитара, вокал, Ableton…" %>
+            <%= p.field :city, label_text: "Город", placeholder: "Москва" %>
+          </div>
+          <div class="form-row">
+            <%= p.field :experience_level, as: :select, label_text: "Уровень", collection: experience_options, select_options: { include_blank: "Не указан" } %>
+            <%= p.field :role_tags, label_text: "Роли", placeholder: "гитарист, продюсер", hint: "Через запятую" %>
+          </div>
+          <%= p.field :description, as: :text_area, label_text: "Подробнее", rows: 6, placeholder: "Опыт, жанры, с кем хочешь поработать" %>
+          <%= p.field :links, as: :text_area, label_text: "Ссылки", rows: 3, placeholder: "https://soundcloud.com/…", hint: "Каждая ссылка с новой строки" %>
+        <% end %>
+      <% end %>
+
+      <div class="form-actions">
+        <%= f.primary "Сохранить профиль" %>
+        <%= atom :button, label: "Почта и пароль", url: edit_user_registration_path, variant: :ghost, icon: :settings %>
+      </div>
+    </div>
+    <aside class="tip-card accent-purple sticky">
+      <p class="h4">Заполненный профиль</p>
+      <ul>
+        <li>чаще получает отклики на коллабы</li>
+        <li>помогает найти учеников и единомышленников</li>
+        <li>показывается в мини-приложении VK</li>
+      </ul>
+    </aside>
+  <% end %>
+</div>

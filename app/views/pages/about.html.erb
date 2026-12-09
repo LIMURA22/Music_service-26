@@ -1,124 +1,57 @@
-<div class="page-container grid-24">
-  <section class="hero-section">
-    <div class="hero-title-block">
-      <span class="hero-tag headline-green">МЕДИАСЕРВИС</span>
-      <h1 class="hero-main-title">Melotoria</h1>
-      <span class="hero-sub-title headline-green">ДЛЯ МУЗЫКАНТОВ</span>
-      
-      <p class="hero-desc">
-        Мы решили собрать всё, что нужно музыканту, в единую структурированную систему
-      </p>
+<% content_for :title, "О проекте" %>
 
-      <div class="mobile-keyboard-card">
-          <%= image_tag "keyboard1.png", alt: "Пианино" %>
-      </div>
+<%= organism :page_hero, eyebrow: "О проекте", accent: :pink, title: "Melotoria — дом для музыкантов",
+             lead: "Мы решили собрать всё, что нужно музыканту, в единую структурированную систему: знания, творчество и людей." do %>
+  <%= atom :button, label: "Посмотреть промо", url: root_path, variant: :secondary %>
+<% end %>
 
-      <div class="hero-subscribe-block">
-        <p class="join-subtitle">Подпишись на рассылку и узнай о запуске раньше всех!</p>
-        <form class="subscribe-form" onsubmit="event.preventDefault();">
-          <input type="email" class="subscribe-input" placeholder="Твой E-mail" required>
-          <button type="submit" class="subscribe-btn">Отправить</button>
-        </form>
-        <!-- Чекбокс согласия -->
-        <div class="consent-block">
-          <label class="consent-label">
-            <input type="checkbox" required class="consent-checkbox">
-            <span>Я согласен на обработку персональных данных</span>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-media-block">
-      <div class="notes-placeholder"><%= image_tag "notes1.png", alt: "Ноты" %></div>
-      <div class="mic-placeholder"><%= image_tag "mic1.png", alt: "Микрофон" %></div>
+<div class="container page">
+  <section class="mission">
+    <div class="mission__text">
+      <%= atom :tag, label: "Миссия", accent: :purple, size: :sm %>
+      <h2 class="h2">Мы — живое сообщество музыкантов всех уровней</h2>
+      <p class="text-regular muted">Здесь каждый может учиться, делиться своим творчеством и знаниями, находить учеников, новых друзей и единомышленников для совместного творчества.</p>
+      <p class="text-regular muted">Вместо десятка разрозненных чатов, форумов и видео — одна платформа, где всё разложено по полочкам.</p>
     </div>
   </section>
 
-  <section class="section-inside">
-    <h2 class="section-inside-title headline-font">ЧТО ВНУТРИ?</h2>
-    
-    <div class="inside-grid">
-      <div class="feature-item-left">
-        <span class="feature-title headline-green-1">ТЕОРИЯ</span>
-        <p class="feature-text">Ноты, аккорды, лады, ритм, табы, история. Всё, чтобы понимать музыку</p>
-      </div>
-      <div class="feature-item-left">
-        <span class="feature-title headline-green-1">ИНСТРУМЕНТЫ</span>
-        <p class="feature-text">Гитара, пианино, вокал, барабаны, скрипка. От базовых приёмов до сложных техник</p>
-      </div>
-      <div class="feature-item-left">
-        <span class="feature-title headline-green-1">ПРОДАКШН</span>
-        <p class="feature-text">Reaper, Ableton, сведение, мастеринг, запись, оборудование. Всё про то, как сделать трек</p>
-      </div>
-
-      <div class="inside-card-right">
-        <%= image_tag "post6.png", alt: "Пост 6" %>
-      </div>
-      <div class="inside-card-left">
-        <%= image_tag "post7.png", alt: "Пост 7" %>
-      </div>
-
-      <div class="inside-card-mobile">
-        <%= image_tag "post8.png", alt: "Пост 8" %>
-      </div>
-
-      <div class="right-column-wrapper">
-        <div class="feature-item-right">
-          <span class="feature-title headline-green-1">ТРЕКИ</span>
-          <p class="feature-text">Загружай свои работы, получай фидбек, слушай других</p>
-        </div>
-        <div class="feature-item-right">
-          <span class="feature-title headline-green-1">СООБЩЕСТВО</span>
-          <p class="feature-text">Находи коллаборации, вступай в группы, общайся с музыкантами из своего города</p>
-        </div>
-        <div class="feature-item-right">
-          <span class="feature-title headline-green-1">ИНДУСТРИЯ</span>
-          <p class="feature-text">Как выпустить трек, получить роялти, найти лейбл. Всё, что происходит в индустрии</p>
-        </div>
-      </div>
-    </div>
-    
-    <div class="keyboard-placeholder"><%= image_tag "keyboard1.png", alt: "Пианино" %></div>
+  <section class="section numbers">
+    <%= molecule :big_stat, value: @numbers[:posts], label: "постов в базе знаний", accent: :purple %>
+    <%= molecule :big_stat, value: @numbers[:musicians], label: "музыкантов в команде", accent: :pink %>
+    <%= molecule :big_stat, value: @numbers[:communities], label: "сообществ по интересам", accent: :orange %>
+    <%= molecule :big_stat, value: @numbers[:collabs], label: "открытых коллабораций", accent: :purple %>
   </section>
 
-  <section class="section-audience">
-    <h2 class="section-audience-title headline-font">ДЛЯ КОГО?</h2>
-    <div class="audience-cols">
-      <div class="audience-card">
-        <div class="person-photo-placeholder"><%= image_tag "person_1_1.png", alt: "Ца 1" %></div>
-        <h3 class="audience-card-title headline-green">НОВИЧОК-САМОУЧКА</h3>
-        <p class="audience-card-desc">Только начинаешь свой путь и хочешь последовательно учиться.</p>
-      </div>
-      <div class="audience-card">
-        <div class="person-photo-placeholder"><%= image_tag "person_2_1.png", alt: "Ца 2" %></div>
-        <h3 class="audience-card-title headline-green">ПРАКТИКУЮЩИЙ</h3>
-        <p class="audience-card-desc">Уже играешь, поёшь, но хочешь расти. Ищешь советы и фидбэк.</p>
-      </div>
-      <div class="audience-card">
-        <div class="person-photo-placeholder"><%= image_tag "person_3_1.png", alt: "Ца 3" %></div>
-        <h3 class="audience-card-title headline-green">ПРЕПОДАВАТЕЛЬ</h3>
-        <p class="audience-card-desc">Хочешь делиться знаниями, набирать учеников, быть частью сообщества.</p>
-      </div>
+  <section class="section">
+    <%= molecule :section_heading, eyebrow: "Чем отличаемся", title: "Не очередная соцсеть" %>
+    <div class="grid-3">
+      <%= molecule :feature_card, title: "Получай знания", accent: :purple, icon: :article,
+                   text: "Теория музыки, инструменты, продакшн. Всё структурировано — от новичка до профи." %>
+      <%= molecule :feature_card, title: "Погружайся в творчество", accent: :pink, icon: :music,
+                   text: "Делись знаниями и треками, получай обратную связь, знакомься с творчеством других." %>
+      <%= molecule :feature_card, title: "Находи своих", accent: :orange, icon: :users,
+                   text: "Находи единомышленников, учеников, друзей. Тех, с кем можно сделать коллаборацию." %>
     </div>
   </section>
-</div> 
 
-<div class="page-container">
-  <section class="promo-join-footer">
-    <h2 class="font-headline join-big-title">ПРИСОЕДИНЯЙСЯ!</h2>
-    <p class="join-subtitle">Подпишись на рассылку и узнай о запуске раньше всех!</p>
-    
-    <form class="subscribe-form" onsubmit="event.preventDefault();">
-      <input type="email" class="subscribe-input" placeholder="Твой E-mail" required>
-      <button type="submit" class="subscribe-btn-white">Отправить</button>
-    </form>
-    <!-- Чекбокс согласия -->
-    <div class="consent-block">
-      <label class="consent-label">
-        <input type="checkbox" required class="consent-checkbox">
-        <span>Я согласен на обработку персональных данных</span>
-      </label>
+  <section class="section">
+    <%= molecule :section_heading, eyebrow: "Для кого", title: "Для всех, кто живёт музыкой", accent: :orange %>
+    <div class="grid-3">
+      <%= molecule :audience_card, src: "person_1_1.png", accent: :purple, title: "Новичок-самоучка",
+                   text: "Только начинаешь свой путь и хочешь последовательно учиться." %>
+      <%= molecule :audience_card, src: "person_2_1.png", accent: :pink, title: "Практикующий",
+                   text: "Уже играешь или поёшь, но хочешь расти. Ищешь советы и фидбек." %>
+      <%= molecule :audience_card, src: "person_3_1.png", accent: :orange, title: "Преподаватель",
+                   text: "Делишься опытом, находишь учеников и собираешь вокруг себя сообщество." %>
     </div>
+  </section>
+
+  <section class="section api-teaser">
+    <div class="stack stack--lg">
+      <%= atom :tag, label: "Скоро во ВКонтакте", accent: :white, size: :sm %>
+      <h2 class="h2">Мини-приложение VK</h2>
+      <p class="lead">Лента, разделы, теги, сообщества и коллаборации уже доступны через открытое API — на нём строится мини-приложение ВКонтакте.</p>
+    </div>
+    <%= atom :button, label: "Документация API", url: developers_path, variant: :outline, icon: :code %>
   </section>
 </div>

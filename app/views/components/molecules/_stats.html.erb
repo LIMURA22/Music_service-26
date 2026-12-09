@@ -1,0 +1,6 @@
+<%# locals: (post:) -%>
+<div class="stats">
+  <span class="stat"><%= ru_plural(post.likes_count, "лайк", "лайка", "лайков") %></span>
+  <span class="stat"><%= ru_plural(post.comments_count, "комментарий", "комментария", "комментариев") %></span>
+  <span class="stat"><%= ru_plural(post.views_count, "просмотр", "просмотра", "просмотров") %></span>
+</div>

@@ -1,0 +1,8 @@
+<%# locals: (label:, url: nil, accent: :purple, size: nil, active: false, count: nil) -%>
+<% classes = ["tag", "accent-#{accent}", ("tag--#{size}" if size), ("is-active" if active)].compact.join(" ") %>
+<% inner = safe_join([label, (tag.span(count, class: "tag__count") if count)].compact, " ") %>
+<% if url %>
+  <%= link_to inner, url, class: classes, aria: { current: (active ? "page" : nil) } %>
+<% else %>
+  <%= tag.span inner, class: classes %>
+<% end %>

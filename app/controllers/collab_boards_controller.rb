@@ -1,17 +1,11 @@
 class CollabBoardsController < ApplicationController
-  before_action :authenticate_user! 
+  before_action :authenticate_user!
   before_action :set_collab_board, only: %i[ show edit update destroy ]
 
   def index
-    @collab_boards = CollabBoard.all.order(created_at: :desc)
-    
-    
-    if params[:search].present?
-      @collab_boards = @collab_boards.where("title ILIKE :search OR description ILIKE :search", search: "%#{params[:search]}%")
-    end
-    if params[:city].present?
-      @collab_boards = @collab_boards.where(city: params[:city])
-    end
+    @collab_boards = CollabBoard.filter_by_search(params[:search])
+                                .in_city(params[:city])
+                                .order(created_at: :desc)
   end
 
   def show
@@ -53,6 +47,6 @@ class CollabBoardsController < ApplicationController
   end
 
   def collab_board_params
-    params.require(:collab_board).permit(:title, :description, :looking_for, :city, :genre)
+    params.require(:collab_board).permit(:title, :description, :looking_for, :city, :genre, :status, :deadline)
   end
 end

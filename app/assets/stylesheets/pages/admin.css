@@ -1,0 +1,21 @@
+.mod-list { display: flex; flex-direction: column; gap: 16px; }
+
+.mod-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 24px 28px;
+  border-radius: var(--radius-post);
+  background: var(--c-surface);
+  border-left: var(--border-card) solid var(--accent, var(--c-purple));
+}
+
+.mod-item__body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mod-item__title { font-size: 20px; font-weight: 700; }
+.mod-item__title a:hover { color: var(--c-purple); }
+.mod-item__text { color: var(--c-text-65); }
+.mod-item__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.mod-item.is-muted { opacity: .65; }
+
+.mod-section + .mod-section { margin-top: 72px; }

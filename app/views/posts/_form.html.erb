@@ -1,44 +1,55 @@
-<%= form_with(model: post) do |form| %>
-  <% if post.errors.any? %>
-    <div style="color: red; margin-bottom: 20px;">
-      <h2><%= pluralize(post.errors.count, "ошибка") %>:</h2>
-      <ul>
-        <% post.errors.each do |error| %>
-          <li><%= error.full_message %></li>
+<%= form_with model: post, class: "form-layout" do |f| %>
+  <div class="stack stack--lg">
+    <%= f.error_summary %>
+
+    <%= organism :form_panel, title: "Что публикуем?", text: "От типа зависит цвет карточки и то, как пост покажется в ленте." do %>
+      <div class="type-picker">
+        <% UiHelper::POST_TYPE_UI.each do |key, ui| %>
+          <%= f.radio_button :post_type, key, id: "post_type_#{key}" %>
+          <label for="post_type_<%= key %>" class="accent-<%= ui[:accent] %>"><%= icon(ui[:icon]) %><%= ui[:label] %></label>
         <% end %>
-      </ul>
+      </div>
+    <% end %>
+
+    <%= organism :form_panel, title: "Основное" do %>
+      <%= f.field :title, label_text: "Заголовок", placeholder: "Например: Как играть флажолет", hint: "До 200 символов" %>
+      <%= f.field :description, as: :text_area, label_text: "Текст", rows: 10, placeholder: "Расскажи подробнее…" %>
+      <div class="form-row">
+        <%= f.field :category_id, as: :select, label_text: "Раздел",
+                    collection: Category.roots.ordered.includes(:children).flat_map { |c| [[c.name, c.id]] + c.children.map { |ch| ["— #{ch.name}", ch.id] } },
+                    select_options: { include_blank: "Выбери раздел" } %>
+        <%= f.field :community_id, as: :collection_select, label_text: "Сообщество",
+                    collection: Community.order(:name), select_options: { include_blank: "Без сообщества" } %>
+      </div>
+      <div class="field">
+        <span class="field__label">Теги</span>
+        <div class="tag-list">
+          <%= f.collection_check_boxes :tag_ids, Tag.ordered, :id, :name do |b| %>
+            <%= b.label(class: "tag-check") { b.check_box + tag.span("##{b.text}", class: "tag tag--xs accent-purple") } %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%= organism :form_panel, title: "Медиа", text: "Для трека — аудиофайл, для видео-урока — ссылка на YouTube." do %>
+      <%= f.field :audio_file, as: :file_field, label_text: "Аудиофайл", accept: "audio/*", hint: "mp3, wav, ogg, m4a — до 20 МБ" %>
+      <%= f.field :video_url, as: :url_field, label_text: "Ссылка на видео", placeholder: "https://youtube.com/watch?v=…" %>
+      <%= f.field :post_image, as: :file_field, label_text: "Обложка", accept: "image/*" %>
+    <% end %>
+
+    <div class="form-actions">
+      <%= f.primary(post.new_record? ? "Опубликовать" : "Сохранить изменения") %>
+      <%= atom :button, label: "Отмена", url: (post.persisted? ? post_path(post) : posts_path), variant: :ghost %>
     </div>
-  <% end %>
-
-  <div class="form-group">
-    <%= form.label :title, "Заголовок" %>
-    <%= form.text_field :title, placeholder: "Например: Как играть флажолет" %>
   </div>
 
-  <div class="form-group">
-    <%= form.label :description, "Описание" %>
-    <%= form.text_area :description, placeholder: "Расскажи подробнее..." %>
-  </div>
-
-  <div class="form-group">
-    <%= form.label :post_image, "Обложка" %>
-    <%= form.file_field :post_image %>
-  </div>
-
-  <div class="form-group">
-    <%= form.label :tag_ids, "Теги (можно выбрать несколько)" %>
-    <%= form.collection_select :tag_ids, Tag.order(:name), :id, :name, 
-          {}, 
-          { multiple: true, size: 5, class: "form-select" } %>
-    <small style="color: #999; display: block; margin-top: 5px;">
-      Зажми Cmd (на Mac) или Ctrl (на Windows), чтобы выбрать несколько тегов.
-    </small>
-  </div>
-
-  <div class="form-group">
-    <%= form.label :category_id, "Категория" %>
-    <%= form.collection_select :category_id, Category.all, :id, :name, { include_blank: "Выберите категорию" }, class: "form-select" %>
-  </div>
-
-  <%= form.submit "Сохранить", class: "btn btn-primary" %>
+  <aside class="tip-card accent-pink sticky">
+    <p class="h4">Как сделать хороший пост</p>
+    <ul>
+      <li>Заголовок отвечает на вопрос «о чём это?»</li>
+      <li>Для трека напиши, какой фидбек хочешь получить</li>
+      <li>Добавь 2–3 тега — так пост найдут быстрее</li>
+      <li><%= current_user.admin? ? "Ты админ — пост опубликуется сразу" : "Пост появится в ленте после модерации" %></li>
+    </ul>
+  </aside>
 <% end %>

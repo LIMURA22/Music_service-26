@@ -1,0 +1,22 @@
+<%# locals: (filters:) -%>
+<div class="filter-bar">
+  <%= form_with url: posts_path, method: :get, class: "search-row", data: { turbo_action: "advance", controller: "autosubmit" } do |f| %>
+    <% filters.slice(:category, :tag, :type).compact.each do |key, value| %>
+      <%= hidden_field_tag key, value %>
+    <% end %>
+    <div class="input-wrap">
+      <%= icon(:search) %>
+      <%= search_field_tag :q, filters[:q], class: "input", placeholder: "Поиск по постам: «аккорды», «сведение»…", aria: { label: "Поиск" } %>
+    </div>
+    <%= select_tag :sort, options_for_select(UiHelper::SORT_LABELS.invert, filters[:sort] || "new"),
+                   class: "input", aria: { label: "Сортировка" }, data: { action: "change->autosubmit#submit" } %>
+    <%= atom :button, label: "Найти", type: "submit", variant: :primary %>
+  <% end %>
+  <div class="type-tabs" role="tablist" aria-label="Тип поста">
+    <% base = request.query_parameters.except("type", "page") %>
+    <%= atom :tag, label: "Все посты", url: posts_path(base), size: :sm, accent: :white, active: filters[:type].blank? %>
+    <% UiHelper::POST_TYPE_UI.each do |key, ui| %>
+      <%= atom :tag, label: ui[:label], url: posts_path(base.merge(type: key)), size: :sm, accent: ui[:accent], active: filters[:type] == key %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<%# locals: (errors:) -%>
+<div class="form-errors" role="alert">
+  <p class="form-errors__title">Проверь, пожалуйста: <%= ru_plural(errors.count, "ошибка", "ошибки", "ошибок") %></p>
+  <ul>
+    <% errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+  </ul>
+</div>

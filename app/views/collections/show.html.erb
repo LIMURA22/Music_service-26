@@ -1,0 +1,13 @@
+<% content_for :title, @collection.name %>
+<%= organism :page_hero, compact: true, eyebrow: "Коллекция", accent: :purple, title: @collection.name, lead: @collection.description do %>
+  <%= atom :button, label: "Удалить", url: collection_path(@collection), method: :delete, variant: :danger, icon: :trash, confirm: "Удалить коллекцию? Посты останутся в ленте." %>
+<% end %>
+<div class="container page">
+  <%= molecule :breadcrumbs, items: [["Сохранённое", collections_path], [@collection.name, nil]] %>
+  <div class="spacer"></div>
+  <% if @posts.any? %>
+    <div class="feed feed--3"><% @posts.each do |post| %><%= molecule :post_card, post: post %><% end %></div>
+  <% else %>
+    <%= molecule :empty_state, title: "Коллекция пуста", icon: :folder, text: "Открой пост и нажми «В коллекцию».", action_label: "Перейти в ленту", action_url: posts_path %>
+  <% end %>
+</div>

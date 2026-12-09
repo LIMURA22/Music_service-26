@@ -1,0 +1,31 @@
+<% content_for :title, "Сохранённое" %>
+<%= organism :page_hero, compact: true, eyebrow: "Кабинет", accent: :purple, title: "Сохранённое",
+             lead: "Закладки и твои коллекции: собирай уроки и треки в подборки." do %><% end %>
+
+<div class="container page stack stack--xl">
+  <section>
+    <%= molecule :section_heading, title: "Коллекции", size: :sm, eyebrow: ru_plural(@collections.size, "коллекция", "коллекции", "коллекций") %>
+    <div class="feed feed--3">
+      <% @collections.each_with_index do |collection, index| %>
+        <%= molecule :feature_card, compact: true, accent: UiHelper::ACCENTS[index % 3], icon: :folder, title: collection.name,
+                     text: collection.description.presence || ru_plural(collection.posts.size, "пост", "поста", "постов"),
+                     url: collection_path(collection), foot: "Открыть" %>
+      <% end %>
+      <%= form_with model: @collection, class: "form-panel" do |f| %>
+        <p class="form-panel__title">Новая коллекция</p>
+        <%= f.field :name, label_text: "Название", placeholder: "Уроки сведения", required: true %>
+        <%= f.primary "Создать", class: "btn--md" %>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <%= molecule :section_heading, title: "Все закладки", size: :sm, accent: :pink, eyebrow: ru_plural(@saved_posts.size, "пост", "поста", "постов") %>
+    <% if @saved_posts.any? %>
+      <div class="feed feed--3"><% @saved_posts.each do |post| %><%= molecule :post_card, post: post %><% end %></div>
+    <% else %>
+      <%= molecule :empty_state, title: "Закладок пока нет", icon: :bookmark, text: "Нажми «Сохранить» на странице поста — и он появится здесь.",
+                   action_label: "Перейти в ленту", action_url: posts_path %>
+    <% end %>
+  </section>
+</div>

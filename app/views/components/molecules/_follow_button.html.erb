@@ -1,0 +1,7 @@
+<%# locals: (user:) -%>
+<% if user_signed_in? && current_user != user %>
+  <% following = current_user.followings.exists?(user.id) %>
+  <%= atom :button, label: (following ? "Вы подписаны" : "Подписаться"), url: user_subscription_path(user),
+                    method: (following ? :delete : :post), variant: (following ? :ghost : :primary),
+                    size: :md, icon: (following ? :check : :plus) %>
+<% end %>

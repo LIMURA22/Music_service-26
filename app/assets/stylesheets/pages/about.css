@@ -1,0 +1,44 @@
+.mission {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: center;
+}
+
+.mission__text { display: flex; flex-direction: column; gap: 28px; }
+.mission__text .h2 { font-size: 56px; }
+.mission .photo-card { aspect-ratio: 5 / 4; }
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 48px 0;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.api-teaser {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: center;
+  padding: 64px;
+  border-radius: var(--radius-photo);
+  background: var(--c-purple);
+}
+
+.api-teaser__shape {
+  position: absolute;
+  right: -80px;
+  top: -120px;
+  width: 520px;
+  max-width: none;
+  opacity: .3;
+  pointer-events: none;
+}
+
+.api-teaser > :not(.api-teaser__shape) { position: relative; }
+.api-teaser .lead { color: var(--c-white); max-width: 720px; }

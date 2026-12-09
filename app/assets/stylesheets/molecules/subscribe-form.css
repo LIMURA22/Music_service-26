@@ -1,0 +1,15 @@
+.subscribe-form {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 620px;
+}
+
+.subscribe-form .input { flex: 1; }
+
+.subscribe-form__done {
+  font-size: var(--fs-regular);
+  font-weight: 700;
+}
+
+.subscribe-form__done[hidden] { display: none; }

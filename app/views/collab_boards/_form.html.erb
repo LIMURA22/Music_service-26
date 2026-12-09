@@ -1,47 +1,32 @@
-<%= form_with(model: collab_board) do |form| %>
-  <% if collab_board.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(collab_board.errors.count, "error") %> prohibited this collab_board from being saved:</h2>
-
-      <ul>
-        <% collab_board.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+<%= form_with model: collab_board, class: "form-layout" do |f| %>
+  <div class="stack stack--lg">
+    <%= f.error_summary %>
+    <%= organism :form_panel, title: "Объявление" do %>
+      <%= f.field :title, label_text: "Заголовок", placeholder: "Например: Ищу вокалистку для инди-трека" %>
+      <%= f.field :looking_for, label_text: "Кого ищем", placeholder: "Вокалист, сведение, барабаны…" %>
+      <%= f.field :description, as: :text_area, label_text: "Подробности", rows: 8, placeholder: "Расскажи о проекте, референсах и формате работы" %>
+    <% end %>
+    <%= organism :form_panel, title: "Детали" do %>
+      <div class="form-row">
+        <%= f.field :city, label_text: "Город", placeholder: "Москва / онлайн" %>
+        <%= f.field :genre, label_text: "Жанр", placeholder: "Инди, хип-хоп, джаз…" %>
+      </div>
+      <div class="form-row">
+        <%= f.field :deadline, as: :date_field, label_text: "Дедлайн", hint: "Необязательно" %>
+        <%= f.field :status, as: :select, label_text: "Статус", collection: UiHelper::COLLAB_STATUS_LABELS.invert.to_a %>
+      </div>
+    <% end %>
+    <div class="form-actions">
+      <%= f.primary(collab_board.new_record? ? "Опубликовать" : "Сохранить") %>
+      <%= atom :button, label: "Отмена", url: (collab_board.persisted? ? collab_board_path(collab_board) : collab_boards_path), variant: :ghost %>
     </div>
-  <% end %>
-
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
   </div>
-
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
-  </div>
-
-  <div>
-    <%= form.label :looking_for, style: "display: block" %>
-    <%= form.text_field :looking_for %>
-  </div>
-
-  <div>
-    <%= form.label :city, style: "display: block" %>
-    <%= form.text_field :city %>
-  </div>
-
-  <div>
-    <%= form.label :genre, style: "display: block" %>
-    <%= form.text_field :genre %>
-  </div>
-
-  <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
+  <aside class="tip-card accent-orange sticky">
+    <p class="h4">Совет</p>
+    <ul>
+      <li>Опиши, что уже готово и чего не хватает</li>
+      <li>Добавь ссылку на демо или референс</li>
+      <li>Закрой объявление, когда найдёшь участника</li>
+    </ul>
+  </aside>
 <% end %>

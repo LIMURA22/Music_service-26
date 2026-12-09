@@ -1,0 +1,10 @@
+<%# locals: (title: nil, lead: nil) -%>
+<% title ||= "Присоединяйся!" %>
+<% lead ||= "Подпишись на рассылку и узнай о запуске раньше всех" %>
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container cta__inner">
+    <h2 class="h1" id="cta-title"><%= title %></h2>
+    <p class="cta__lead"><%= lead %></p>
+    <%= molecule :subscribe_form, button_variant: :outline %>
+  </div>
+</section>

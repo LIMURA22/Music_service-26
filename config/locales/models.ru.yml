@@ -1,0 +1,55 @@
+ru:
+  activerecord:
+    models:
+      post: "Пост"
+      comment: "Комментарий"
+      user: "Пользователь"
+      profile: "Профиль"
+      category: "Раздел"
+      tag: "Тег"
+      community: "Сообщество"
+      collection: "Коллекция"
+      collab_board: "Объявление"
+    attributes:
+      post:
+        title: "Заголовок"
+        description: "Текст"
+        post_type: "Тип поста"
+        post_image: "Обложка"
+        audio_file: "Аудиофайл"
+        video_url: "Ссылка на видео"
+        category: "Раздел"
+        status: "Статус"
+      comment:
+        body: "Комментарий"
+        parent: "Ответ"
+      user:
+        email: "Email"
+        name: "Имя"
+        password: "Пароль"
+        password_confirmation: "Подтверждение пароля"
+        current_password: "Текущий пароль"
+        avatar: "Аватар"
+        telegram: "Telegram"
+        vk: "ВКонтакте"
+      profile:
+        bio: "Коротко о себе"
+        description: "О себе"
+        city: "Город"
+        instrument: "Инструмент"
+        experience_level: "Уровень"
+        role_tags: "Роли"
+        links: "Ссылки"
+      community:
+        name: "Название"
+        description: "Описание"
+      collection:
+        name: "Название"
+      collab_board:
+        title: "Заголовок"
+        description: "Описание"
+        looking_for: "Кого ищу"
+        city: "Город"
+        genre: "Жанр"
+        status: "Статус"
+        deadline: "Дедлайн"

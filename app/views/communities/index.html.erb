@@ -1,0 +1,21 @@
+<% content_for :title, "Сообщества" %>
+<%= organism :page_hero, compact: true, eyebrow: "Находи своих", accent: :pink, title: "Сообщества",
+             lead: "Группы по городам, жанрам и инструментам. Вступай и публикуй посты для своих." do %>
+  <%= atom :button, label: "Создать сообщество", url: new_community_path, variant: :primary, icon: :plus %>
+<% end %>
+
+<div class="container page">
+  <%= form_with url: communities_path, method: :get, class: "search-row search-row--spaced", data: { turbo_action: "advance" } do %>
+    <div class="input-wrap">
+      <%= icon(:search) %>
+      <%= search_field_tag :q, params[:q], class: "input", placeholder: "Гитаристы, Москва, джаз…", aria: { label: "Поиск сообществ" } %>
+    </div>
+    <%= atom :button, label: "Найти", type: "submit" %>
+  <% end %>
+  <% if @communities.any? %>
+    <div class="feed feed--3"><% @communities.each do |community| %><%= molecule :community_card, community: community %><% end %></div>
+  <% else %>
+    <%= molecule :empty_state, title: "Сообществ не найдено", icon: :users, text: "Создай своё — и позови друзей.",
+                 action_label: "Создать сообщество", action_url: new_community_path %>
+  <% end %>
+</div>

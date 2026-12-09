@@ -1,0 +1,12 @@
+<%# locals: (page:, total_pages:) -%>
+<% if total_pages > 1 %>
+  <nav class="pagination" aria-label="Страницы">
+    <% if page > 1 %>
+      <%= atom :button, label: "Назад", url: url_for(request.query_parameters.merge(page: page - 1)), variant: :ghost, size: :md, icon: :arrow_left %>
+    <% end %>
+    <span class="pagination__info">Страница <%= page %> из <%= total_pages %></span>
+    <% if page < total_pages %>
+      <%= atom :button, label: "Дальше", url: url_for(request.query_parameters.merge(page: page + 1)), variant: :secondary, size: :md, icon: :arrow_right %>
+    <% end %>
+  </nav>
+<% end %>

@@ -1,0 +1,24 @@
+<%# locals: (post:, show_status: false) -%>
+<% accent = post_type_accent(post.post_type) %>
+<article class="post-card accent-<%= accent %>" id="<%= dom_id(post, :card) %>">
+  <div class="post-card__top">
+    <%= atom :post_type_badge, type: post.post_type %>
+    <% if show_status %><%= atom :status_badge, post: post %><% end %>
+  </div>
+  <%= molecule :author, user: post.user, time: post.created_at, size: :sm %>
+  <h3 class="post-card__title"><%= link_to post.title, post_path(post) %></h3>
+  <% if post.description.present? %>
+    <p class="post-card__excerpt"><%= post.description.truncate(180) %></p>
+  <% end %>
+  <% if post.tags.any? %>
+    <div class="tag-list">
+      <% post.tags.first(3).each do |t| %>
+        <%= atom :tag, label: "##{t.name}", url: posts_path(tag: t.name), size: :xs, accent: accent %>
+      <% end %>
+    </div>
+  <% end %>
+  <div class="post-card__foot">
+    <span class="caption"><%= post.category&.name || "Без раздела" %></span>
+    <%= molecule :stats, post: post %>
+  </div>
+</article>

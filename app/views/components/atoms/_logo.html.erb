@@ -1,0 +1,4 @@
+<%# locals: (url: root_path, word: true) -%>
+<%= link_to url, class: "logo", aria: { label: "Melotoria — на главную" } do %>
+  <% if word %><span class="logo__word">Melotoria</span><% end %>
+<% end %>

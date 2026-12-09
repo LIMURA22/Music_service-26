@@ -1,0 +1,58 @@
+.comment {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 28px;
+  border-radius: var(--radius-post);
+  background: var(--c-surface);
+}
+
+.comment__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.comment__body {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--c-text-85);
+  white-space: pre-line;
+}
+
+.comment__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.comment__reply > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.comment__reply > summary::-webkit-details-marker { display: none; }
+
+.comment__reply[open] > summary { color: var(--c-white); border-color: var(--c-purple); }
+
+.comment__reply-form {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment__reply-form textarea.input { min-height: 100px; }
+
+.comment-replies {
+  margin: 12px 0 0 36px;
+  padding-left: 24px;
+  border-left: 3px solid var(--c-purple);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-replies .comment { background: rgba(255, 255, 255, .04); }

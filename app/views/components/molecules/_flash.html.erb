@@ -1,0 +1,6 @@
+<%# locals: (type:, message:) -%>
+<% alert = type.to_s.in?(%w[alert error]) %>
+<div class="flash <%= 'flash--alert' if alert %>" role="status" data-controller="flash">
+  <p class="flash__text"><%= message %></p>
+  <button class="flash__close" type="button" data-action="flash#close" >Закрыть</button>
+</div>

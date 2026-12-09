@@ -1,0 +1,19 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--c-white);
+}
+
+.logo__mark {
+  width: 53px;
+  height: 45px;
+  flex-shrink: 0;
+}
+
+.logo__word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}

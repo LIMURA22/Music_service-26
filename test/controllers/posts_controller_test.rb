@@ -2,47 +2,61 @@ require "test_helper"
 
 class PostsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @post = posts(:one)
+    @post = posts(:guitar_basics)
   end
 
-  test "should get index" do
+  test "guest is redirected to sign in" do
+    get posts_url
+    assert_redirected_to new_user_session_url
+  end
+
+  test "team member sees the feed" do
+    sign_in users(:admin)
     get posts_url
     assert_response :success
   end
 
-  test "should get new" do
-    get new_post_url
+  test "regular user is redirected while site is in pre-launch" do
+    sign_in users(:anya)
+    get posts_url
+    assert_redirected_to root_url
+  end
+
+  test "show counts a view of approved post" do
+    sign_in users(:admin)
+    assert_difference -> { @post.reload.views_count }, 1 do
+      get post_url(@post)
+    end
     assert_response :success
   end
 
-  test "should create post" do
+  test "admin creates a video post that is published immediately" do
+    sign_in users(:admin)
     assert_difference("Post.count") do
-      post posts_url, params: { post: { description: @post.description, title: @post.title } }
+      post posts_url, params: { post: { title: "Видео-урок по аккордам", post_type: "video",
+                                        video_url: "https://www.youtube.com/watch?v=abc" } }
     end
-
-    assert_redirected_to post_url(Post.last)
+    created = Post.order(:id).last
+    assert_redirected_to post_url(created)
+    assert created.approved?
+    assert_equal "video", created.post_type
   end
 
-  test "should show post" do
-    get post_url(@post)
-    assert_response :success
+  test "invalid post is not created" do
+    sign_in users(:admin)
+    assert_no_difference("Post.count") do
+      post posts_url, params: { post: { title: "", post_type: "article" } }
+    end
+    assert_response :unprocessable_entity
   end
 
-  test "should get edit" do
-    get edit_post_url(@post)
-    assert_response :success
-  end
-
-  test "should update post" do
-    patch post_url(@post), params: { post: { description: @post.description, title: @post.title } }
+  test "admin updates and destroys a post" do
+    sign_in users(:admin)
+    patch post_url(@post), params: { post: { title: "Новый заголовок" } }
     assert_redirected_to post_url(@post)
-  end
+    assert_equal "Новый заголовок", @post.reload.title
 
-  test "should destroy post" do
-    assert_difference("Post.count", -1) do
-      delete post_url(@post)
-    end
-
+    assert_difference("Post.count", -1) { delete post_url(@post) }
     assert_redirected_to posts_url
   end
 end

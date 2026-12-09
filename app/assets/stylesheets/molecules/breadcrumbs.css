@@ -1,0 +1,17 @@
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--c-text-50);
+}
+
+.breadcrumbs a {
+  color: var(--c-text-70);
+  transition: color var(--transition);
+}
+
+.breadcrumbs a:hover { color: var(--c-purple); }
+.breadcrumbs__sep { opacity: .5; }
+.breadcrumbs [aria-current] { color: var(--c-white); font-weight: 600; }

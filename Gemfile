@@ -69,4 +69,8 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem 'json', '< 3.0'
+gem "json", "< 3.0"
+gem "rack-cors", "~> 3.0"
+
+gem "rails-i18n", "~> 8.1"
+gem "devise-i18n", "~> 1.16"

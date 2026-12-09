@@ -1,0 +1,26 @@
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+
+.section-heading__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 880px;
+}
+
+.section-heading__eyebrow {
+  align-self: flex-start;
+}
+
+.section-heading__text {
+  font-size: var(--fs-regular);
+  color: var(--c-text-70);
+}
+
+.section-heading--sm { margin-bottom: 32px; }
+.section-heading--sm .h2 { font-size: var(--fs-h3); }

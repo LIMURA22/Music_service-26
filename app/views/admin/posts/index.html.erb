@@ -1,63 +1,38 @@
-<div class="container" style="padding: 32px 0;">
-  <h1>Модерация контента</h1>
-  <p style="color: #666; margin-bottom: 32px;">
-    Пользователи предлагают посты — ты решаешь, что публиковать.
-  </p>
+<% content_for :title, "Модерация постов" %>
+<% content_for :hide_cta, true %>
+<%= organism :page_hero, compact: true, eyebrow: "Модерация", accent: :orange, title: "Посты",
+             lead: "Одобренные посты попадают в ленту и в API мини-приложения VK." do %>
+  <%= atom :button, label: "Комментарии", url: admin_comments_path, variant: :ghost, icon: :comment %>
+<% end %>
 
-  <section style="margin-bottom: 48px;">
-    <h2>На модерации (<%= @pending_posts.count %>)</h2>
-    <% if @pending_posts.any? %>
-      <% @pending_posts.each do |post| %>
-        <div class="post-card" style="margin-bottom: 16px;">
-          <h3><%= post.title %></h3>
-          <p><%= truncate(post.description, length: 200) %></p>
-          <p class="post-meta">
-            Автор: <%= post.user&.email || "Аноним" %> · <%= post.created_at.strftime("%d.%m.%Y %H:%M") %>
-          </p>
-          <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
-            <%= button_to "Одобрить", approve_admin_post_path(post), method: :patch, class: "btn btn-primary" %>
-            <%= button_to "Отклонить", reject_admin_post_path(post), method: :patch, class: "btn btn-danger" %>
-            <%= link_to "Открыть", post, class: "btn btn-secondary" %>
-            <%= link_to "Редактировать", edit_post_path(post), class: "btn btn-secondary" %>
-          </div>
+<div class="container page">
+  <% [["На проверке", @pending_posts, "pending"], ["Опубликованы", @approved_posts, "approved"], ["Отклонены", @rejected_posts, "rejected"]].each do |title, posts, status| %>
+    <section class="mod-section">
+      <%= molecule :section_heading, title: title, size: :sm, eyebrow: ru_plural(posts.size, "пост", "поста", "постов"),
+                   accent: { "pending" => :orange, "approved" => :purple, "rejected" => :pink }[status] %>
+      <% if posts.any? %>
+        <div class="mod-list">
+          <% posts.each do |post| %>
+            <article class="mod-item accent-<%= post_type_accent(post.post_type) %> <%= 'is-muted' if status == 'rejected' %>">
+              <div class="mod-item__body">
+                <div class="row"><%= atom :post_type_badge, type: post.post_type %><%= atom :status_badge, post: post %></div>
+                <p class="mod-item__title"><%= link_to post.title, post_path(post) %></p>
+                <%= molecule :author, user: post.user, time: post.created_at, size: :sm, note: post.category&.name %>
+              </div>
+              <div class="mod-item__actions">
+                <% unless status == "approved" %>
+                  <%= atom :button, label: "Одобрить", url: approve_admin_post_path(post), method: :patch, variant: :primary, size: :sm, icon: :check %>
+                <% end %>
+                <% unless status == "rejected" %>
+                  <%= atom :button, label: "Отклонить", url: reject_admin_post_path(post), method: :patch, variant: :danger, size: :sm, icon: :close %>
+                <% end %>
+              </div>
+            </article>
+          <% end %>
         </div>
+      <% else %>
+        <%= molecule :empty_state, title: "Пусто", icon: :check, text: (status == "pending" ? "Все посты проверены — можно выдохнуть." : nil) %>
       <% end %>
-    <% else %>
-      <p style="color: #999;">Нет постов на модерации.</p>
-    <% end %>
-  </section>
-
-  <section style="margin-bottom: 48px;">
-    <h2>Опубликованные (<%= @approved_posts.count %>)</h2>
-    <% if @approved_posts.any? %>
-      <% @approved_posts.each do |post| %>
-        <div style="padding: 12px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-          <div>
-            <%= link_to post.title, post, style: "color: #aaaaaa; text-decoration: none; font-weight: 600;" %>
-            <span class="post-meta"> · <%= post.user&.email || "Аноним" %></span>
-          </div>
-          <%= button_to "Отклонить", reject_admin_post_path(post), method: :patch, class: "btn btn-danger", style: "padding: 6px 12px; font-size: 13px;" %>
-        </div>
-      <% end %>
-    <% else %>
-      <p style="color: #999;">Нет опубликованных постов.</p>
-    <% end %>
-  </section>
-
-  <section>
-    <h2>Отклонённые (<%= @rejected_posts.count %>)</h2>
-    <% if @rejected_posts.any? %>
-      <% @rejected_posts.each do |post| %>
-        <div style="padding: 12px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-          <div>
-            <%= link_to post.title, post, style: "color: #999; text-decoration: none;" %>
-            <span class="post-meta"> · <%= post.user&.email || "Аноним" %></span>
-          </div>
-          <%= button_to "Восстановить", approve_admin_post_path(post), method: :patch, class: "btn btn-primary", style: "padding: 6px 12px; font-size: 13px;" %>
-        </div>
-      <% end %>
-    <% else %>
-      <p style="color: #999;">Нет отклонённых постов.</p>
-    <% end %>
-  </section>
+    </section>
+  <% end %>
 </div>

@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  default_form_builder MelotoriaFormBuilder
 
   rescue_from CanCan::AccessDenied do |exception|
     redirect_to root_path, alert: "Сайт в режиме предзапуска. Доступ только для команды Melotoria."
@@ -20,8 +21,8 @@ class ApplicationController < ActionController::Base
   end
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :avatar])
-    devise_parameter_sanitizer.permit(:account_update, keys: [:name, :avatar])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :name, :avatar ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :name, :avatar ])
   end
 
   private

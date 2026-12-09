@@ -1,0 +1,61 @@
+.post-page { padding-top: 48px; padding-bottom: var(--section-gap); }
+
+.post-head {
+  --accent: var(--c-purple);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.post-head__title {
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 1.05;
+}
+
+.post-body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px 0 64px;
+}
+
+.post-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.add-to-collection {
+  display: flex;
+  gap: 10px;
+}
+
+.add-to-collection select.input { width: 220px; }
+
+.status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.moderation-note {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 24px;
+  border-radius: var(--radius-control);
+  border: var(--border-control) solid #ffb020;
+  background: rgba(255, 176, 32, .12);
+  font-weight: 500;
+}
+
+.post-head + .moderation-note { margin-top: 24px; }

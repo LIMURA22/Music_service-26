@@ -1,0 +1,8 @@
+<%# locals: (title:, text: nil) -%>
+<section class="form-panel">
+  <div class="form-panel__head">
+    <h2 class="form-panel__title"><%= title %></h2>
+    <% if text %><p class="form-panel__text"><%= text %></p><% end %>
+  </div>
+  <%= yield %>
+</section>

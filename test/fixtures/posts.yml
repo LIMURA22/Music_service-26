@@ -1,9 +1,32 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+guitar_basics:
+  title: Флажолеты на гитаре для новичков
+  description: Разбираем натуральные флажолеты на 5, 7 и 12 ладах.
+  status: approved
+  post_type: article
+  user: anya
+  category: guitar
+  likes_count: 1
+  comments_count: 2
+  views_count: 10
+  created_at: <%= 2.days.ago %>
 
-one:
-  title: MyString
-  description: MyText
+reaper_track:
+  title: Оцените сведение трека
+  description: Свела трек в Reaper, нужен фидбек.
+  status: approved
+  post_type: track
+  user: max
+  category: production
+  likes_count: 0
+  comments_count: 0
+  views_count: 3
+  created_at: <%= 1.day.ago %>
 
-two:
-  title: MyString
-  description: MyText
+pending_post:
+  title: Пост на модерации
+  description: Ещё не одобрен
+  status: pending
+  post_type: video
+  video_url: https://www.youtube.com/watch?v=abc
+  user: anya
+  category: instruments

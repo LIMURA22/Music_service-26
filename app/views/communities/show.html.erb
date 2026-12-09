@@ -1,0 +1,39 @@
+<% content_for :title, @community.name %>
+<%= organism :page_hero, compact: true, eyebrow: "Сообщество", accent: accent_for(@community), title: @community.name, lead: @community.description do %>
+  <% if @membership.nil? %>
+    <%= atom :button, label: "Вступить", url: community_membership_path(@community), method: :post, variant: :primary, icon: :plus %>
+  <% elsif @membership.role == "owner" %>
+    <%= atom :button, label: "Настроить", url: edit_community_path(@community), variant: :secondary, icon: :settings %>
+  <% else %>
+    <%= atom :button, label: "Вы участник", url: community_membership_path(@community), method: :delete, variant: :ghost, icon: :check, confirm: "Выйти из сообщества?" %>
+  <% end %>
+<% end %>
+
+<div class="container page">
+  <div class="with-aside">
+    <section>
+      <%= molecule :section_heading, title: "Посты сообщества", size: :sm, accent: :pink,
+                   eyebrow: ru_plural(@posts.size, "пост", "поста", "постов") %>
+      <% if @posts.any? %>
+        <div class="feed"><% @posts.each do |post| %><%= molecule :post_card, post: post %><% end %></div>
+      <% else %>
+        <%= molecule :empty_state, title: "Постов пока нет", icon: :article, text: "При создании поста выбери это сообщество — и он появится здесь.",
+                     action_label: "Написать пост", action_url: new_post_path %>
+      <% end %>
+    </section>
+    <aside class="panel sticky">
+      <p class="panel__title"><%= ru_plural(@community.members_count, "участник", "участника", "участников") %></p>
+      <div class="stack">
+        <% @members.each do |membership| %>
+          <div class="row row--between">
+            <%= molecule :author, user: membership.user, size: :sm %>
+            <% if membership.role != "member" %><%= atom :badge, label: (membership.role == "owner" ? "Создатель" : "Модератор"), accent: :purple %><% end %>
+          </div>
+        <% end %>
+      </div>
+      <% if can?(:destroy, @community) %>
+        <%= atom :button, label: "Удалить сообщество", url: community_path(@community), method: :delete, variant: :danger, size: :sm, icon: :trash, confirm: "Удалить сообщество навсегда?" %>
+      <% end %>
+    </aside>
+  </div>
+</div>

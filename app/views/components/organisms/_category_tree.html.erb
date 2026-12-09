@@ -1,0 +1,12 @@
+<%# locals: (categories:, current: nil) -%>
+<ul class="category-tree" role="list">
+  <% categories.each do |category| %>
+    <li>
+      <%= link_to category.name, posts_path(request.query_parameters.except("page").merge(category: category.slug)),
+                  class: ("is-active" if current == category) %>
+      <% if category.children.any? %>
+        <%= organism :category_tree, categories: category.children, current: current %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

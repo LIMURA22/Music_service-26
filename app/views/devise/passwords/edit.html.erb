@@ -1,25 +1,12 @@
-<h2>Change your password</h2>
-
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-  <%= f.hidden_field :reset_password_token %>
-
-  <div class="field">
-    <p><%= f.label :password, "New password" %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autofocus: true, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation, "Confirm new password" %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Change my password" %>
-  </div>
+<% content_for :title, "Новый пароль" %>
+<% content_for :hide_cta, true %>
+<%= organism :auth_shell, title: "Новый пароль", accent: :orange, lead: "Придумай пароль, который не используешь на других сайтах." do %>
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "stack stack--lg" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+    <%= f.hidden_field :reset_password_token %>
+    <%= f.field :password, as: :password_field, label_text: "Новый пароль", autofocus: true, autocomplete: "new-password",
+                hint: (@minimum_password_length ? "Минимум #{ru_plural(@minimum_password_length, 'символ', 'символа', 'символов')}" : nil) %>
+    <%= f.field :password_confirmation, as: :password_field, label_text: "Ещё раз", autocomplete: "new-password" %>
+    <%= f.primary "Сменить пароль", class: "btn--block" %>
+  <% end %>
 <% end %>
-
-<%= render "devise/shared/links" %>

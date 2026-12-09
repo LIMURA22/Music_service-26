@@ -1,0 +1,11 @@
+<%# locals: (items:) -%>
+<nav class="breadcrumbs" aria-label="Путь">
+  <% items.each_with_index do |(label, url), index| %>
+    <% if index.positive? %><span class="breadcrumbs__sep">/</span><% end %>
+    <% if url %>
+      <%= link_to label, url %>
+    <% else %>
+      <span aria-current="page"><%= label %></span>
+    <% end %>
+  <% end %>
+</nav>

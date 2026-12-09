@@ -1,0 +1,10 @@
+<%# locals: (community:) -%>
+<article class="community-card accent-<%= accent_for(community) %>">
+  <span class="community-card__mark" aria-hidden="true"><%= community.name.first.upcase %></span>
+  <h3 class="community-card__title"><%= link_to community.name, community_path(community) %></h3>
+  <% if community.description.present? %><p class="community-card__text"><%= community.description %></p><% end %>
+  <div class="facts">
+    <span class="fact"><%= icon(:users) %><%= ru_plural(community.members_count, "участник", "участника", "участников") %></span>
+    <span class="fact"><%= icon(:article) %><%= ru_plural(community.posts.approved.count, "пост", "поста", "постов") %></span>
+  </div>
+</article>

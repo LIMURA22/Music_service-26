@@ -1,0 +1,24 @@
+<%# locals: (post:) -%>
+<section class="comments-thread" id="comments">
+  <%= molecule :section_heading, title: "Обсуждение", eyebrow: ru_plural(post.comments_count, "комментарий", "комментария", "комментариев"), accent: :pink, size: :sm, tag: :h2 %>
+  <% if user_signed_in? %>
+    <%= form_with model: [post, Comment.new], class: "comment-form" do |f| %>
+      <div class="row"><%= atom :avatar, user: current_user, size: :sm %><strong><%= current_user.display_name %></strong></div>
+      <%= f.text_area :body, class: "input", required: true, placeholder: "Что думаешь? Поделись мнением или задай вопрос автору", aria: { label: "Комментарий" } %>
+      <div class="comment-form__foot">
+        <span class="caption">Будь вежлив — здесь все учатся</span>
+        <%= f.primary "Отправить" %>
+      </div>
+    <% end %>
+  <% end %>
+  <div class="comments-thread__list">
+    <% roots = post.comments.roots.includes(:user).order(:created_at) %>
+    <% if roots.any? %>
+      <% roots.each do |comment| %>
+        <%= molecule :comment, comment: comment, post: post %>
+      <% end %>
+    <% else %>
+      <%= molecule :empty_state, title: "Пока тихо", text: "Стань первым, кто оставит комментарий.", icon: :comment %>
+    <% end %>
+  </div>
+</section>

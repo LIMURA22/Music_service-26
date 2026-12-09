@@ -1,0 +1,10 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 48px;
+  font-weight: 600;
+}
+
+.pagination__info { color: var(--c-text-65); }

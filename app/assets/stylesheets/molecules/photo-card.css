@@ -1,0 +1,23 @@
+.photo-card {
+  --accent: var(--c-purple);
+  --accent-tint: var(--c-purple-tint);
+  position: relative;
+  overflow: hidden;
+  border: var(--border-photo) solid var(--accent);
+  border-radius: var(--radius-photo);
+  background: var(--c-surface);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-tint);
+  pointer-events: none;
+}

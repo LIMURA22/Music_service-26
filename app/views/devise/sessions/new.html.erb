@@ -1,26 +1,13 @@
-<h2>Log in</h2>
-
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <p><%= f.password_field :password, autocomplete: "current-password" %></p>
-  </div>
-
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <p><%= f.check_box :remember_me %></p>
-      <p><%= f.label :remember_me %></p>
-    </div>
+<% content_for :title, "Вход" %>
+<% content_for :hide_cta, true %>
+<%= organism :auth_shell, title: "С возвращением!", lead: "Войди, чтобы читать ленту, ставить лайки и общаться." do %>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "stack stack--lg" }) do |f| %>
+    <%= f.field :email, as: :email_field, label_text: "Email", autofocus: true, autocomplete: "email", placeholder: "you@example.com" %>
+    <%= f.field :password, as: :password_field, label_text: "Пароль", autocomplete: "current-password", placeholder: "••••••••" %>
+    <% if devise_mapping.rememberable? %>
+      <%= f.check :remember_me, label: "Запомнить меня" %>
+    <% end %>
+    <%= f.primary "Войти", class: "btn--block" %>
   <% end %>
-
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
+  <%= render "devise/shared/links" %>
 <% end %>
-
-<%= render "devise/shared/links" %>

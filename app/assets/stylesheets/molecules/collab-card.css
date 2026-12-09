@@ -1,0 +1,50 @@
+.collab-card {
+  --accent: var(--c-orange);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: var(--border-card) solid var(--accent);
+  border-radius: var(--radius-post);
+  background: var(--c-black);
+  transition: transform var(--transition);
+}
+
+.collab-card:hover { transform: translateY(-3px); }
+.collab-card.is-closed { --accent: rgba(255, 255, 255, .25); opacity: .75; }
+
+.collab-card__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.collab-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.collab-card__looking {
+  font-size: 18px;
+  color: var(--c-text-85);
+}
+
+.collab-card__looking strong { color: var(--accent); }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 15px;
+  color: var(--c-text-65);
+}
+
+.fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fact .icon { width: 18px; height: 18px; }

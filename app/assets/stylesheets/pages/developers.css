@@ -1,0 +1,56 @@
+.endpoint-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.endpoint-table th {
+  text-align: left;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--c-pink);
+  border-bottom: 2px solid var(--c-line-strong);
+}
+
+.endpoint-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--c-line);
+  vertical-align: top;
+  color: var(--c-text-85);
+}
+
+.endpoint-table tr:hover td { background: rgba(255, 255, 255, .03); }
+
+.method {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: rgba(60, 207, 122, .18);
+  color: #3ccf7a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+code,
+.code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: .92em;
+}
+
+td code { color: var(--c-white); }
+td code a:hover { color: var(--c-purple); }
+
+.code-block {
+  margin: 0;
+  padding: 28px 32px;
+  border-radius: var(--radius-post);
+  background: var(--c-footer);
+  border: 1px solid var(--c-line);
+  overflow-x: auto;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--c-text-85);
+}

@@ -1,8 +1,3 @@
-
-<div class="form-container">
-  <h1>Новый пост</h1>
-  <%= render "form", post: @post %>
-  <div style="margin-top: 20px;">
-    <%= link_to "← Назад к постам", posts_path %>
-  </div>
-</div>
+<% content_for :title, "Новый пост" %>
+<%= organism :page_hero, compact: true, eyebrow: "Новый пост", title: "Поделись с сообществом", accent: :pink do %><% end %>
+<div class="container page"><%= render "form", post: @post %></div>

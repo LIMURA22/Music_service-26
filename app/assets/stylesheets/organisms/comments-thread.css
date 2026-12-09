@@ -1,0 +1,24 @@
+.comments-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.comments-thread__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: var(--border-secondary) solid var(--c-purple);
+  border-radius: var(--radius-post);
+  background: var(--c-purple-tint);
+}
+
+.comment-form textarea.input { min-height: 120px; }
+.comment-form__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }

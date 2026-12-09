@@ -1,0 +1,4 @@
+anya_follows_admin:
+  follower: anya
+  following: admin
+  created_at: <%= Time.current %>

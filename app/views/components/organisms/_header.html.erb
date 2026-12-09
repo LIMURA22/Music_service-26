@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <%= atom :logo %>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <% if team_member? %>
+        <%= atom :nav_link, label: "Лента", url: posts_path %>
+        <%= atom :nav_link, label: "Коллабы", url: collab_boards_path %>
+        <%= atom :nav_link, label: "Сообщества", url: communities_path %>
+      <% end %>
+      <%= atom :nav_link, label: "Промо", url: root_path %>
+      <%= atom :nav_link, label: "О проекте", url: about_path %>
+    </nav>
+    <div class="site-header__actions">
+      <% if user_signed_in? %>
+        <% if team_member? %>
+          <%= atom :button, label: "Новый пост", url: new_post_path, variant: :primary, size: :md, icon: :plus %>
+        <% end %>
+        <%= molecule :user_menu %>
+      <% else %>
+        <%= atom :button, label: "Войти", url: new_user_session_path, variant: :secondary, size: :md %>
+      <% end %>
+    </div>
+  </div>
+</header>
